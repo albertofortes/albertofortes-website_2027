@@ -1,0 +1,46 @@
+.testimonials {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: clamp(7.2rem, 9vw, 12rem) var(--page-gutter) 0;
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3.6rem 5.6rem;
+}
+
+.main {
+  flex: 1.6 1 44rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.mainQuote {
+  margin: 0 0 1.6rem;
+  font-size: clamp(2rem, 2.2vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.others {
+  display: flex;
+  flex: 1 1 32rem;
+  flex-direction: column;
+  gap: 2.8rem;
+  min-width: 0;
+}
+
+.other {
+  margin: 0;
+}
+
+.quote {
+  margin: 0 0 0.8rem;
+  color: var(--color-text-soft);
+}
+
+.author {
+  color: var(--color-peach);
+  font-size: 1.5rem;
+}

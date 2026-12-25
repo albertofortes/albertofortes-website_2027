@@ -1,0 +1,57 @@
+# Tasks — 011 Redesign
+
+> Cada fase termina con tests, `tsc`, lint, build, comparación con la maqueta a 1280 y 390 px y un commit.
+
+- [x] 0. Commits previos
+  - [x] 0.1 Regenerar los 8 snapshots desfasados
+  - [x] 0.2 Actualizar Next.js, `@next/third-parties` y `eslint-config-next`, y repetir las comprobaciones
+- [x] 1. Estilos base, cabecera y pie
+  - [x] 1.1 Variables, fuentes y estilos globales
+    - _Requirements: 1.2, 1.3, 1.4, 1.8_
+  - [x] 1.2 `src/lib/site.ts` y `src/lib/format-date.ts`, con tests
+    - _Requirements: 9.7_
+  - [x] 1.3 `Header`, `Footer`, `SectionTitle`, `ButtonLink`
+    - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6_
+  - [x] 1.4 Adaptar `/uses`, `/cookies`, 404 y spinner
+    - _Requirements: 1.5, 1.7_
+- [x] 2. Portada
+  - [x] 2.1 Texto de relleno, con tests
+    - _Requirements: 3.4, 3.5_
+  - [x] 2.2 Textos en `es.json` y `en.json`, sin Avallain
+    - _Requirements: 3.2, 3.3, 3.6, 3.7_
+  - [x] 2.3 Secciones de portada
+    - _Requirements: 1.1, 1.6, 3.1, 3.10, 3.11_
+- [x] 3. Listado del blog
+  - [x] 3.1 Tests y lectura de `topic`, `lang` y `translation`
+    - _Requirements: 4.1, 4.2, 4.3, 4.4_
+  - [x] 3.2 Frontmatter de los 41 artículos y erratas de título y subtítulo
+    - _Requirements: 4.5, 4.6, 4.7_
+  - [x] 3.3 `PostRow`, `BlogListing`, artículo destacado y páginas de etiqueta
+    - _Requirements: 1.7, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8_
+  - [x] 3.4 Conectar cifras y últimas notas de la portada
+    - _Requirements: 3.8, 3.9_
+- [x] 4. Artículo
+  - [x] 4.1 `renderPost`, con tests sobre el corpus
+    - _Requirements: 6.1, 6.3, 6.4, 6.10_
+  - [x] 4.2 Página, índice, etiquetas y relacionados
+    - _Requirements: 6.2, 6.3, 6.5, 6.6, 6.7, 6.9_
+  - [x] 4.3 Cambio de idioma con traducción
+    - _Requirements: 6.8_
+  - [x] 4.4 Revisar los 41 artículos a 1280 y 390 px
+    - _Requirements: 1.5, 6.2_
+- [x] 5. Página de proyecto
+  - _Requirements: 7.1, 7.2, 7.3_
+- [x] 6. SEO
+  - [x] 6.1 Sitemap, robots, RSS e imagen para compartir, con tests
+    - _Requirements: 9.1, 9.2, 9.3, 9.6_
+  - [x] 6.2 Canónicas y `hreflang`
+    - _Requirements: 9.7, 9.8, 9.9, 9.10_
+  - [x] 6.3 Eliminar `loading.tsx` y confirmar el 404 real
+    - _Requirements: 7.3, 9.4_
+  - [x] 6.4 Comprobar todas las URL actuales y un `h1` por página
+    - _Requirements: 8.1, 8.2, 8.3, 9.5_
+- [x] 7. Cierre
+  - [x] 7.1 Eliminar código, fuentes e imágenes sin uso
+  - [x] 7.2 Actualizar `.claude/rules/tech.md`
+  - [x] 7.3 Entregar la lista de datos pendientes
+  - [x] 7.4 Revisión con los agentes `reviewer` y `security`

@@ -1,0 +1,29 @@
+<p>According to the official <a href="https://reactjs.org/docs/components-and-props.html" rel="noopener noreferrer" target="_blank">ReactJS documentation</a> we can define React components in two ways:</p>
+<ul>
+<li>As a function</li>
+<li>or as a EC6 Class</li>
+</ul>
+<p>A <strong>function components</strong> is the simpliest way to define a React JS component, and should be like:</p>
+<pre class="language-javascript"><code class="language-javascript code-highlight"><span class="code-line line-number" line="1"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">MyComponent</span></span><span class="token punctuation">(</span><span class="token parameter">props</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="2">  <span class="token keyword control-flow">return</span> <span class="token operator">&#x3C;</span>h1<span class="token operator">></span><span class="token maybe-class-name">Hello</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>props<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">}</span><span class="token operator">&#x3C;</span><span class="token operator">/</span>h1<span class="token operator">></span><span class="token punctuation">;</span>
+</span><span class="code-line line-number" line="3"><span class="token punctuation">}</span>
+</span></code></pre>
+<p>It is simple function that accepts <em>props</em> as arguments and returns a React element.</p>
+<p>A <strong>class component</strong> uses the ES6 class syntax to be written. The same component that above should looks like:</p>
+<pre class="language-javascript"><code class="language-javascript code-highlight"><span class="code-line line-number" line="1"><span class="token keyword">class</span> <span class="token class-name">MyComponent</span> <span class="token keyword">extends</span> <span class="token class-name">React<span class="token punctuation">.</span>Component</span> <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="2">  <span class="token function">render</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="3">    <span class="token keyword control-flow">return</span> <span class="token operator">&#x3C;</span>h1<span class="token operator">></span><span class="token maybe-class-name">Hello</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token keyword">this</span><span class="token punctuation">.</span><span class="token property-access">props</span><span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">}</span><span class="token operator">&#x3C;</span><span class="token operator">/</span>h1<span class="token operator">></span><span class="token punctuation">;</span>
+</span><span class="code-line line-number" line="4">  <span class="token punctuation">}</span>
+</span><span class="code-line line-number" line="5"><span class="token punctuation">}</span>
+</span></code></pre>
+<p>But, beyond syntax differences, which is the main difference between function and class components?
+Basically, and first at all, the states.</p>
+<p>You can find more details again in official documentation about <a href="https://reactjs.org/docs/state-and-lifecycle.html" rel="noopener noreferrer" target="_blank">class components states and lyfecycle</a>.</p>
+<p>But to summarize, I would say that the main purpose to use ES6 class components instead of function components is just the use of states.</p>
+<p>If you don't have states, and just use props, you can use function, you don't need to use a class based component. Even more when React 16.8 introduced the hooks, and you can use <a href="https://reactjs.org/docs/hooks-state.htm" rel="noopener noreferrer" target="_blank">useState hook</a> and <a href="https://reactjs.org/docs/hooks-effect.html" rel="noopener noreferrer" target="_blank">useEffect hook</a> which is similar to componentDidMount, componentDidUpdate and componentWillUnmount combined.</p>
+<p>According to React Team, functional components are:</p>
+<ul>
+<li>Easier to read and test because they are plain JavaScript functions without state or lifecycle-hooks.</li>
+<li>Force you adopting good practices, separating container and presentational components forcing you to think better about states. <strong>You should use functional components if you are writing a presentational component</strong>.</li>
+<li>Performance benefits on functional components rather than class based components.</li>
+</ul>

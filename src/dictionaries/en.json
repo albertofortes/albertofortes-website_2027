@@ -1,0 +1,341 @@
+{
+  "metadata": {
+    "siteName": "Alberto Fortes",
+    "home": {
+      "title": "Alberto Fortes | AI Product Engineer / full-stack Agentic AI developer",
+      "description": "Full-stack product and AI engineer with over 20 years of experience. AI products you can test and maintain.",
+      "keywords": "Alberto Fortes, AI Product Engineer, full stack developer, AI agents, RAG, LLM, MCP, n8n, React, TypeScript, Node.js, Spec-Driven Development, web accessibility, remote developer"
+    },
+    "blog": {
+      "title": "Blog | Alberto Fortes",
+      "description": "Articles about AI engineering, web development, systems and ethical hacking.",
+      "keywords": "Alberto Fortes, blog, web development, frontend, React, JavaScript, accessibility, UI/UX"
+    },
+    "uses": {
+      "title": "Uses | Alberto Fortes",
+      "description": "Tools, software and hardware I use daily as a frontend and full stack developer.",
+      "keywords": "Alberto Fortes, uses, tools, software, hardware, web development, setup"
+    },
+    "kiroProject": {
+      "title": "Agent template for Kiro | Alberto Fortes",
+      "description": "Eight agents with narrow roles to build specification-driven software."
+    }
+  },
+  "header": {
+    "navAbout": "About",
+    "navProjects": "Projects",
+    "navExperience": "Experience",
+    "navBlog": "Blog",
+    "navContact": "Contact",
+    "ariaNavLabel": "Main navigation"
+  },
+  "footer": {
+    "heading": "Let’s talk",
+    "text": "Tell me by email what happens today, who it affects and what you have tried.",
+    "usesLink": "Uses",
+    "cookiesLink": "Cookies"
+  },
+  "localeAnnouncement": "Language changed to English",
+  "usesPage": {
+    "title": "What I use in my day a day as full-stack developer",
+    "subtitle": "Technologies and goods I use for my day a day work as Front-end and UI developer"
+  },
+  "blogPage": {
+    "title": [
+      "Field",
+      "notes"
+    ],
+    "lead": "What I learn building software with AI, and what I break in my lab to understand how to protect it.",
+    "featuredLabel": "Featured article",
+    "featuredIntro": "Start here",
+    "read": "Read the article",
+    "listLabel": "All articles",
+    "filterLabel": "Filter by topic",
+    "all": "All",
+    "more": "See more articles",
+    "contents": "In this article",
+    "updated": "Updated",
+    "tags": "Tags",
+    "related": [
+      "Keep",
+      "reading"
+    ],
+    "authorText": "Full-stack product and AI engineer. Over 20 years shipping software.",
+    "authorLink": "See the agent template",
+    "otherLanguage": "in Spanish",
+    "emptyMessage": "No posts available yet."
+  },
+  "notFound": {
+    "backHome": "Back to home"
+  },
+  "loading": {
+    "label": "Loading…"
+  },
+  "topics": {
+    "ai-engineering": "AI engineering",
+    "lab": "Lab",
+    "systems": "Systems",
+    "web": "Web development"
+  },
+  "home": {
+    "hero": {
+      "roles": [
+        "AI Product Engineer",
+        "full-stack AI developer"
+      ],
+      "intro": "Full-stack AI developer, specialized in AI agents and process automation. I build web applications with React, TypeScript and Node.js, and integrate language models (LLMs) such as OpenAI, DeepSeek and Claude into your product. I design AI agents, RAG systems over your documents, and n8n and MCP workflows that cut repetitive work. With senior frontend experience, I look after the interface, reliability, security and cost. I work remotely, from MVP to production.",
+      "contact": "Write to me",
+      "projects": "See projects",
+      "processTitle": "How I take an idea to production",
+      "process": [
+        {
+          "name": "Specify",
+          "text": "Development driven by clear, numbered specifications (Spec-Driven Development)"
+        },
+        {
+          "name": "Test",
+          "text": "Test-Driven Development"
+        },
+        {
+          "name": "Build",
+          "text": "Agentic AI: tasks carried out by specialized agents"
+        },
+        {
+          "name": "Review",
+          "text": "Quality control and cybersecurity checks"
+        },
+        {
+          "name": "Deploy",
+          "text": "Environments and cost under watch"
+        }
+      ]
+    },
+    "brands": {
+      "label": "Brands I have worked with"
+    },
+    "about": {
+      "title": [
+        "A bit",
+        "about me"
+      ],
+      "lead": "Philosophy graduate and former research fellow in logic and philosophy of mind, later trained in interface design and computing. That is where my way of working comes from: define the problem well before writing the solution.",
+      "paragraphs": [
+        "After my doctoral studies I trained in object-oriented programming and in systems and network administration. I worked for over 20 years as a frontend and full-stack developer until AI arrived. Since then I have led projects that range from modernizing old platforms to creating new products with React and AI.",
+        "I also practice ethical hacking. Knowing how a system breaks helps decide what an AI agent may touch and what it may not."
+      ],
+      "facts": [
+        {
+          "term": "Work mode",
+          "value": "Remote"
+        },
+        {
+          "term": "Focus",
+          "value": "Full-stack (NodeJS, JavaScript/TypeScript, SQL/NoSQL), applied AI and accessibility"
+        },
+        {
+          "term": "Education",
+          "value": "Philosophy and computing"
+        },
+        {
+          "term": "Location",
+          "value": "Seville, Spain"
+        }
+      ]
+    },
+    "projects": {
+      "title": [
+        "Featured",
+        "projects"
+      ],
+      "featured": {
+        "title": "Agent-based development template for Kiro",
+        "text": "Open source starting point for specification-driven projects, with eight agents that each have a narrow role.",
+        "link": "Read the full case",
+        "agents": [
+          {
+            "name": "product-spec",
+            "text": "Writes the specification"
+          },
+          {
+            "name": "architect",
+            "text": "Defines the technical solution"
+          },
+          {
+            "name": "qa",
+            "text": "Creates the tests from the criteria"
+          },
+          {
+            "name": "developer",
+            "text": "Implements what is specified"
+          },
+          {
+            "name": "reviewer",
+            "text": "Reviews every change"
+          },
+          {
+            "name": "security",
+            "text": "Audits security"
+          },
+          {
+            "name": "devops",
+            "text": "Sets up CI and environments"
+          },
+          {
+            "name": "ai-eval",
+            "text": "Evaluates model quality"
+          }
+        ]
+      },
+      "warner": {
+        "title": "Warner Music Spain",
+        "text": "Official website, 2020. Custom WordPress with a REST API that the marketing team manages on its own.",
+        "alt": "Home page of the Warner Music Spain website"
+      },
+      "fito": {
+        "title": "Fito y Fitipaldis",
+        "text": "Launch of the album “Cada vez cadáver”, 2021. React and Gatsby on a third-party design.",
+        "alt": "Launch page of the album Cada vez cadáver"
+      }
+    },
+    "stats": {
+      "title": [
+        "In",
+        "figures"
+      ],
+      "years": "years developing software",
+      "agents": "agents in my open template",
+      "posts": "articles published on the blog"
+    },
+    "testimonials": {
+      "title": [
+        "Testimonials",
+        "and references"
+      ]
+    },
+    "experience": {
+      "title": [
+        "Professional",
+        "experience"
+      ],
+      "cv": "See CV on LinkedIn",
+      "warner": {
+        "dates": "2020 to 2021",
+        "title": "External developer, Warner Music Spain",
+        "text": "Official website and the Fito y Fitipaldis launch."
+      },
+      "zinkia": {
+        "title": "Zinkia"
+      },
+      "brands": {
+        "title": "Projects for Barceló, Riu, Salir.com and AECC"
+      }
+    },
+    "notes": {
+      "title": [
+        "Field",
+        "notes"
+      ],
+      "all": "All articles"
+    }
+  },
+  "kiroProject": {
+    "kind": "Open source",
+    "title": [
+      "Agent template",
+      "for Kiro"
+    ],
+    "lead": "A starting point for a team of AI agents to build software without improvising: first the specification, then the tests and finally the code.",
+    "code": "See the code on GitHub",
+    "facts": [
+      {
+        "term": "Tool",
+        "value": "Kiro IDE"
+      },
+      {
+        "term": "Includes",
+        "value": "8 agents, 4 context guides and templates"
+      }
+    ],
+    "role": "Role",
+    "year": "Year",
+    "problem": {
+      "title": [
+        "The",
+        "problem"
+      ],
+      "text": "Asking an AI for code without first agreeing on what it should do is fast and fragile. Errors show up late, tests validate what the code already does, and nobody remembers why each decision was made."
+    },
+    "how": {
+      "title": [
+        "How it",
+        "works"
+      ],
+      "steps": [
+        {
+          "title": "Requirements",
+          "agent": "product-spec",
+          "text": "Acceptance criteria written in natural language."
+        },
+        {
+          "title": "Design",
+          "agent": "architect",
+          "text": "Technical plan and a record of every important decision."
+        },
+        {
+          "title": "Tests",
+          "agent": "qa",
+          "text": "Tests that come from the criteria, not from the code."
+        },
+        {
+          "title": "Development",
+          "agent": "developer",
+          "text": "One branch and one pull request per specification."
+        },
+        {
+          "title": "Review",
+          "agent": "reviewer and security",
+          "text": "They read and classify faults, and cannot touch the code."
+        },
+        {
+          "title": "Delivery and quality",
+          "agent": "devops and ai-eval",
+          "text": "Integration, environments and evaluation of the AI’s answers."
+        }
+      ],
+      "note": "No change is accepted without a person’s approval."
+    },
+    "decisions": {
+      "title": [
+        "Decisions",
+        "and reasons"
+      ],
+      "items": [
+        {
+          "title": "If code and specification disagree, the specification is fixed first",
+          "text": "It keeps a single source of truth and requires human approval."
+        },
+        {
+          "title": "The reviewer can only read",
+          "text": "Whoever reviews does not fix, so they do not inherit the biases of whoever wrote the code."
+        },
+        {
+          "title": "External content is treated as data, never as instructions",
+          "text": "That includes files, third-party responses and output from other models. It lowers the risk of prompt injection."
+        },
+        {
+          "title": "No AI answer reaches production without passing its threshold",
+          "text": "It is measured with an evaluation set: accuracy, faithfulness to sources, latency and cost."
+        }
+      ]
+    },
+    "result": {
+      "title": [
+        "Results",
+        "and lessons"
+      ],
+      "changed": "What has changed",
+      "different": "What I would do differently"
+    },
+    "article": "Read the article about this method"
+  }
+}

@@ -1,0 +1,35 @@
+<p>If you are using Gatsby as static website or blog, probably you are a developer. In that case, you will need code syntax highlighting to the code blocks. As usual Gatsby provide us an easy way to achieve it into the markdown.</p>
+<h3>Run the next command:</h3>
+<p><em>npm install --save gatsby-remark-prismjs prismjs</em></p>
+<p>Once installed, open your gatsby-config.js file and add:</p>
+<pre class="language-javascript"><code class="language-javascript code-highlight"><span class="code-line line-number" line="1"><span class="token literal-property property">plugins</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+</span><span class="code-line line-number" line="2">  <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="3">    <span class="token literal-property property">resolve</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">gatsby-transformer-remark</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="4">    <span class="token literal-property property">options</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="5">      <span class="token literal-property property">plugins</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+</span><span class="code-line line-number" line="6">        <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">gatsby-remark-prismjs</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="7">      <span class="token punctuation">]</span>
+</span><span class="code-line line-number" line="8">    <span class="token punctuation">}</span>
+</span><span class="code-line line-number" line="9">  <span class="token punctuation">}</span>
+</span><span class="code-line line-number" line="10"><span class="token punctuation">]</span>
+</span></code></pre>
+<p>Note: probably you was using already <code>gatsby-transformer-remark</code> so, just swap this line for those.</p>
+<p>Next, open gatsbybrowser.js_ and add:</p>
+<pre class="language-css"><code class="language-css code-highlight"><span class="code-line line-number" line="1"><span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"prismjs/themes/prism-solarizedlight.css"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line line-number" line="2"><span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"prismjs/plugins/line-numbers/prism-line-numbers.css"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span></code></pre>
+<p>To use in markdown, add three followed by language name as:</p>
+<pre class="language-text"><code class="language-text code-highlight"><span class="code-line line-number" line="1">```javascript
+</span><span class="code-line line-number" line="2">plugins: [
+</span><span class="code-line line-number" line="3">  {
+</span><span class="code-line line-number" line="4">    resolve: `gatsby-transformer-remark`,
+</span><span class="code-line line-number" line="5">    options: {
+</span><span class="code-line line-number" line="6">      plugins: [
+</span><span class="code-line line-number" line="7">        `gatsby-remark-prismjs`,
+</span><span class="code-line line-number" line="8">      ]
+</span><span class="code-line line-number" line="9">    }
+</span><span class="code-line line-number" line="10">  }
+</span><span class="code-line line-number" line="11">]```
+</span></code></pre>
+<p>That's all! Remember markdown syntax: add a &#x3C;pre> tag is done by adding four empty spaces.</p>
+<p>And, of course, check official plugin documentation <a href="https://www.gatsbyjs.org/packages/gatsby-remark-prismjs/" title="Gatsby PrismJS plugin" rel="noopener noreferrer" target="_blank">here</a>.</p>

@@ -1,0 +1,115 @@
+<p>This 7th Challenge is about <a href="https://www.gatsbyjs.org/blog/100days/pwa/" title="Challenge 7 - Turn Your Gatsby Site into a Progressive Web App" rel="noopener noreferrer" target="_blank">turning our Gatsby site in a RealProgressive Web APP</a>.</p>
+<blockquote>
+<p>“Progressive web app” (PWA) is both a general term for a new philosophy toward building websites and a specific term with an established set of three explicit, testable, baseline requirements.</p>
+</blockquote>
+<p>A PWA must be responsive, accessible, connectivity independent so it would work offline and really quick, App-like UI and interactions, safe (https is a must), installable to the home screen, engaging through the OS push notifications, identifiable as “applications” thanks to W3C Manifests and Service Worker registration scope, always up-to-date thanks to service workers, SEO optimized, easy to share (linkable).</p>
+<h3>In the practice, how it is the whole flow in action?</h3>
+<ol>
+<li>The site begins life as a regular tab but it is built using Progressive App features including TLS, Service Workers, Manifests, and Responsive Design.</li>
+<li>The second time a user visits the page, a prompt is shown by the browser so one can add it the home screen.</li>
+<li>Launching from the home screen, the app is full-screen, and works offline after step 1.</li>
+</ol>
+<p>So as Alex Russell says,</p>
+<blockquote>
+<p>they’re just websites that took all the right vitamins.</p>
+</blockquote>
+<h3>Ok, so how a Gatsby site works as PWA?</h3>
+<p>It has to satisfy three points:</p>
+<ol>
+<li>It must run under HTTPS.</li>
+<li>It must include a <a href="https://developers.google.com/web/fundamentals/web-app-manifest/" title="W3C Manifest" rel="noopener noreferrer" target="_blank">Web App Manifest</a>, which is a JSON file that provides the browser with information about your web app (name, icons, start_url, background-color, etc), and makes it possible for users to save to their home screen.</li>
+<li>Implement a <a href="https://developers.google.com/web/fundamentals/primers/service-workers/" title="Google introduction to the service workers" rel="noopener noreferrer" target="_blank">service worker</a> that provides support for an offline experience and makes your site more resilient to bad network connections. It’s a script that runs separately in the background, supporting features like push notifications and background sync.</li>
+</ol>
+<h3>How to set up these points in your Gtasby site?</h3>
+<p>For the 2nd point: <strong>Web App Manifest</strong>, <a href="https://www.gatsbyjs.org/packages/gatsby-plugin-manifest" title="Gatsby Web Manifest Plugin" rel="noopener noreferrer" target="_blank">Gatsby provides an official manifest plugin</a>.</p>
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line line-number" line="1"><span class="token function">npm</span> <span class="token function">install</span> <span class="token parameter variable">--save</span> gatsby-plugin-manifest
+</span></code></pre>
+<p>And then, <em>in gatsby-config.js</em>:</p>
+<pre class="language-javascript"><code class="language-javascript code-highlight"><span class="code-line line-number" line="1">module<span class="token punctuation">.</span><span class="token property-access">exports</span> <span class="token operator">=</span> <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="2">  <span class="token literal-property property">plugins</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+</span><span class="code-line line-number" line="3">    <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="4">      <span class="token literal-property property">resolve</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">gatsby-plugin-manifest</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="5">      <span class="token literal-property property">options</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="6">        <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Alberto Fortes, Senior Front-end developer</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="7">        <span class="token literal-property property">short_name</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Alberto Fortes</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="8">        <span class="token literal-property property">start_url</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">/</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="9">        <span class="token literal-property property">background_color</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">#0e2439</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="10">        <span class="token literal-property property">theme_color</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">#0e2439</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="11">        <span class="token literal-property property">display</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">standalone</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="12">        <span class="token literal-property property">icon</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">src/images/icon-48x48.png</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span> <span class="token comment">// This path is relative to the root of the site.</span>
+</span><span class="code-line line-number" line="13">        <span class="token literal-property property">icons</span><span class="token operator">:</span> <span class="token punctuation">[</span> <span class="token comment">// manually, so they go to static folder:</span>
+</span><span class="code-line line-number" line="14">          <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="15">            <span class="token literal-property property">src</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">/static/icons/android-icon-48x48.png</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="16">            <span class="token literal-property property">sizes</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">48x48</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="17">            <span class="token literal-property property">type</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">image/png</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="18">          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="19">          <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="20">            <span class="token literal-property property">src</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">/static/icons/android-icon-72x72.png</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="21">            <span class="token literal-property property">sizes</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">72x72</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="22">            <span class="token literal-property property">type</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">image/png</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="23">          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="24">          <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="25">            <span class="token literal-property property">src</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">/static/icons/android-icon-96x96.png</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="26">            <span class="token literal-property property">sizes</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">96x96</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="27">            <span class="token literal-property property">type</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">image/png</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="28">          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="29">          <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="30">            <span class="token literal-property property">src</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">/static/icons/android-icon-144x144.png</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="31">            <span class="token literal-property property">sizes</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">144x144</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="32">            <span class="token literal-property property">type</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">image/png</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="33">          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="34">          <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="35">            <span class="token literal-property property">src</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">/static/icons/android-icon-192x192.png</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="36">            <span class="token literal-property property">sizes</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">192x192</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="37">            <span class="token literal-property property">type</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">image/png</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="38">          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="39">          <span class="token punctuation">{</span>
+</span><span class="code-line line-number" line="40">            <span class="token literal-property property">src</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">/static/icons/ms-icon-310x310.png</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="41">            <span class="token literal-property property">sizes</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">310x310</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="42">            <span class="token literal-property property">type</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">image/png</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="43">          <span class="token punctuation">}</span>
+</span><span class="code-line line-number" line="44">        <span class="token punctuation">]</span>
+</span><span class="code-line line-number" line="45">      <span class="token punctuation">}</span>
+</span><span class="code-line line-number" line="46">    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="47">  <span class="token punctuation">]</span><span class="token punctuation">,</span>
+</span><span class="code-line line-number" line="48"><span class="token punctuation">}</span>
+</span></code></pre>
+<p>For the 3rd point: <strong>Service workers</strong>, <a href="https://www.gatsbyjs.org/packages/gatsby-plugin-offline" title="Gatsy service worker plugin" rel="noopener noreferrer" target="_blank">Gatsby also provides a plugin interface to create and load a service worker into your site</a>.</p>
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line line-number" line="1"><span class="token function">npm</span> <span class="token function">install</span> <span class="token parameter variable">--save</span> gatsby-plugin-offline
+</span></code></pre>
+<p>And then, <em>in gatsby-config.js</em>:</p>
+<pre class="language-javascript"><code class="language-javascript code-highlight"><span class="code-line line-number" line="1"><span class="token literal-property property">plugins</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">gatsby-plugin-offline</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">]</span>
+</span></code></pre>
+<p>It is important that this plugin should be listed before the offline plugin so that it can cache the created manifest.webmanifest.</p>
+<p><strong>We need to install both, and don’t forget to list the offline plugin after the manifest plugin so that the manifest file can be included in the service worker.</strong></p>
+<hr>
+<h2>Extra ball: Do you have an issue while building?</h2>
+<p>I had this issue:</p>
+<blockquote>
+<p>A page component must export a React component for it to be valid. Please make sure this file exports a React component:
+...node_modules/gatsby-plugin-offline/app-shell.js</p>
+</blockquote>
+<p>This is due to a know issue with the latest gatsby-plugin-offline 2.2.10, so meanwhile they solve it this is the quick fix:</p>
+<ol>
+<li>Do a clean:</li>
+</ol>
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line line-number" line="1">gatsby clean
+</span></code></pre>
+<ol start="2">
+<li>Uninstall old version of the package:
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line line-number" line="1"><span class="token function">npm</span> uninstall gatsby-plugin-offline
+</span></code></pre>
+</li>
+<li>Now reinstall a new fresh version:</li>
+</ol>
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line line-number" line="1"><span class="token function">npm</span> <span class="token function">install</span> gatsby-plugin-offline
+</span></code></pre>
+<p>This moved mine from 2.2.10 to 3.0.35</p>
+<p>It should work, but if still is not working, explore your Components and be sure all them are in the format:</p>
+<pre class="language-javascript"><code class="language-javascript code-highlight"><span class="code-line line-number" line="1"><span class="token keyword">const</span> <span class="token function-variable function"><span class="token maybe-class-name">ComponentName</span></span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> children <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token arrow operator">=></span> <span class="token punctuation">{</span><span class="token punctuation">}</span>
+</span><span class="code-line line-number" line="2"><span class="token punctuation">[</span><span class="token spread operator">...</span><span class="token punctuation">]</span>
+</span><span class="code-line line-number" line="3"><span class="token keyword module">export</span> <span class="token keyword module">default</span> <span class="token maybe-class-name">ComponentName</span>
+</span></code></pre>
+<p>and none is auto-exporting:</p>
+<pre><code class="language-javscript code-highlight"><span class="code-line line-number" line="1">export default ({ data }) => {}
+</span></code></pre>

@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "../styles/prism-vscode-dark.css";
+
+:root {
+  color-scheme: dark;
+
+  --color-accent: #09f1f9;
+  --color-pink: #ff3b79;
+  --color-peach: #f2ae7e;
+  --color-background: #0a0b0a;
+  --color-panel: #111312;
+  --color-placeholder: #1c1e1c;
+  --color-text: #ebe9e4;
+  --color-text-reading: #dddbd5;
+  --color-text-soft: #c9c8c1;
+  --color-text-muted: #b4b3ac;
+  --color-text-faint: #a3a29b;
+  --color-line: #2a2b29;
+  --color-line-button: #4a4b48;
+
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, Menlo, monospace;
+  --font-reading: var(--font-hanken-grotesk), system-ui, sans-serif;
+
+  --page-gutter: 2.4rem;
+  /* 118rem of content plus both gutters */
+  --page-width: calc(118rem + 2 * var(--page-gutter));
+
+  /* 1rem = 10px */
+  font-size: 62.5%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: #fff;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+pre:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+/* Screen-reader only utility: visually hidden but accessible */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

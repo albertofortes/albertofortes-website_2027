@@ -1,0 +1,327 @@
+.header {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: clamp(4rem, 6vw, 7.2rem) var(--page-gutter) clamp(3.2rem, 4vw, 4.8rem);
+}
+
+.breadcrumb {
+  margin: 0 0 2rem;
+  color: var(--color-text-faint);
+  font-size: 1.5rem;
+}
+
+.accentLink {
+  display: inline-block;
+  padding: 0.8rem 0;
+  color: var(--color-accent);
+}
+
+.title {
+  margin: 0 0 2.4rem;
+  font-size: clamp(3.3rem, 5.4vw, 6.6rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.subtitle {
+  max-width: 44em;
+  margin: 0 0 2.4rem;
+  color: var(--color-text-soft);
+  font-family: var(--font-reading);
+  font-size: clamp(1.9rem, 2vw, 2.3rem);
+  line-height: 1.5;
+}
+
+.meta {
+  margin: 0;
+  color: var(--color-text-faint);
+  font-size: 1.5rem;
+}
+
+.divider {
+  border-top: 1px solid var(--color-line);
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 3.2rem 7.2rem;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: clamp(3.2rem, 5vw, 6.4rem) var(--page-gutter);
+}
+
+.toc {
+  flex: 1 1 23rem;
+  min-width: 0;
+  font-size: 1.5rem;
+}
+
+.tocTitle {
+  margin: 0 0 0.8rem;
+  font-weight: 700;
+}
+
+.tocList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tocLink {
+  display: block;
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+.main {
+  flex: 999 1 56rem;
+  min-width: 0;
+  max-width: 72rem;
+}
+
+@media (max-width: 640px) {
+  .main {
+    flex-basis: 100%;
+  }
+}
+
+/* Rendered markdown, including the old HTML embedded in some posts */
+.body {
+  color: var(--color-text-reading);
+  font-family: var(--font-reading);
+  font-size: 1.9rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    scroll-margin-top: 2.4rem;
+  }
+
+  h2 {
+    margin: 5.6rem 0 1.8rem;
+    font-size: clamp(2.2rem, 2.6vw, 2.8rem);
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+
+  h3 {
+    margin: 4rem 0 1.4rem;
+    font-size: clamp(1.9rem, 2vw, 2.2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+
+  h4,
+  h5,
+  h6 {
+    margin: 3.2rem 0 1.2rem;
+    font-size: 1.8rem;
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 0 0 2.2rem;
+  }
+
+  strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  a {
+    color: var(--color-accent);
+    overflow-wrap: anywhere;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 2.2rem;
+    padding-left: 2.2rem;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li {
+    margin-bottom: 1rem;
+
+    > p {
+      margin-bottom: 1rem;
+    }
+
+    > ul,
+    > ol {
+      margin: 1rem 0;
+    }
+  }
+
+  blockquote {
+    margin: 3.2rem 0;
+    padding: 2.6rem 2.8rem 0.4rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.4rem;
+    background: var(--color-panel);
+    color: var(--color-text);
+    font-size: 2.1rem;
+    line-height: 1.5;
+  }
+
+  code {
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    overflow-wrap: anywhere;
+  }
+
+  pre {
+    margin: 0 0 2.2rem;
+    padding: 2.2rem 2.4rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.4rem;
+    background: var(--color-panel);
+    font-size: 1.4rem;
+    line-height: 1.65;
+    overflow-x: auto;
+  }
+
+  pre code {
+    color: var(--color-text-reading);
+    font-size: 1.4rem;
+    line-height: 1.65;
+    overflow-wrap: normal;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 1.4rem;
+  }
+
+  iframe {
+    display: block;
+    max-width: 100%;
+    margin: 0 0 2.2rem;
+    border: 0;
+  }
+
+  hr {
+    margin: 4rem 0;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 1.6rem;
+    line-height: 1.5;
+  }
+
+  th,
+  td {
+    padding: 1.4rem 1.6rem 1.4rem 0;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--color-peach);
+  }
+
+  /* Wrapper added by renderPost around markdown tables */
+  [data-table] {
+    margin: 0 0 2.2rem;
+    overflow-x: auto;
+
+    table {
+      min-width: 56rem;
+    }
+  }
+
+  /* Vulnerability cards written as inline-styled HTML */
+  > div[style] {
+    overflow-x: auto;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 4.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: block;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--color-line-button);
+  border-radius: 1rem;
+  color: var(--color-peach);
+  font-size: 1.4rem;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--color-peach);
+  }
+}
+
+.author {
+  margin-top: 4.8rem;
+  padding: 2.4rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.4rem;
+  background: var(--color-panel);
+  font-family: var(--font-reading);
+  font-size: 1.7rem;
+}
+
+.authorName {
+  margin: 0 0 0.6rem;
+  font-weight: 700;
+}
+
+.authorText {
+  margin: 0 0 1rem;
+  color: var(--color-text-reading);
+}
+
+.related {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter) clamp(5.6rem, 7vw, 8.8rem);
+}

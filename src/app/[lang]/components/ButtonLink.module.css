@@ -1,0 +1,27 @@
+.button {
+  display: inline-block;
+  border-radius: 1rem;
+  text-decoration: none;
+}
+
+.primary {
+  padding: 1.2rem 2.2rem;
+  background: var(--color-accent);
+  color: var(--color-background);
+  font-weight: 700;
+
+  &:hover {
+    color: var(--color-background);
+    filter: brightness(1.1);
+  }
+}
+
+.secondary {
+  padding: 1.1rem 2.2rem;
+  border: 1px solid var(--color-line-button);
+  font-weight: 500;
+
+  &:hover {
+    border-color: var(--color-text);
+  }
+}

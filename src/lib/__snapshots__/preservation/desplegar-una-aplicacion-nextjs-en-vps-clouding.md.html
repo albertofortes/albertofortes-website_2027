@@ -1,0 +1,149 @@
+<p>Desplegar una app Next.js en Clouding.io es totalmente posible, pero Clouding no tiene un servicio “Next.js nativo” como Vercel o Netlify, así que normalmente se hace desplegando en un servidor VPS con Node.js. Te explico paso a paso la forma más típica de hacerlo:</p>
+<h3>1. Preparar el VPS en Clouding</h3>
+<ol>
+<li>Crea un VPS desde Clouding.io.</li>
+</ol>
+<ul>
+<li>Recomiendo Ubuntu 22.04 LTS.</li>
+<li>Elige al menos 2 GB de RAM para Next.js en producción.</li>
+<li>Parece una locura, pero elige 10GB, porque a poco que añadas paquetes se te consumen 5GB</li>
+</ul>
+<ol start="2">
+<li>Conéctate al VPS por SSH:</li>
+</ol>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">ssh usuario@IP_DEL_SERVIDOR
+</span></code></pre>
+<h3>2. Instalar Node.js y npm</h3>
+<ol>
+<li>Actualiza el sistema:</li>
+</ol>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">sudo apt update &#x26;&#x26; sudo apt upgrade -y
+</span></code></pre>
+<ol start="2">
+<li>Instala Node.js (recomiendo LTS, actualmente 20.x):</li>
+</ol>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+</span><span class="code-line line-number" line="2">sudo apt install -y nodejs
+</span></code></pre>
+<ol start="3">
+<li>Verifica:</li>
+</ol>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">node -v
+</span><span class="code-line line-number" line="2">npm -v
+</span></code></pre>
+<h3>3. Subir tu app Next.js al servidor</h3>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">git clone https://github.com/usuario/mi-app-next.git
+</span><span class="code-line line-number" line="2">cd mi-app-next
+</span></code></pre>
+<p>Si tienes dudas o problemas, visita mi guía, <a href="https://www.albertofortes.com/blog/adding-ssh-to-VPS" rel="noopener noreferrer" target="_blank">Adding a SSH key to an VPN</a>.</p>
+<h3>4. Instalar dependencias y construir la app</h3>
+<p>Paso previo, por si acaso:</p>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">sudo apt install -y bzip2
+</span></code></pre>
+<p>Y ahora intenta isntalar las dependencias</p>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">npm install
+</span><span class="code-line line-number" line="2">npm run build
+</span></code></pre>
+<p>Esto generará la carpeta <code>.next</code> lista para producción.</p>
+<h3>5. Ejecutar la app</h3>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">npm start
+</span></code></pre>
+<p>Por defecto Next.js corre en el puerto 3000, algo así:</p>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">
+</span><span class="code-line line-number" line="2">   ▲ Next.js 15.3.4
+</span><span class="code-line line-number" line="3">   - Local:        http://localhost:3000
+</span><span class="code-line line-number" line="4">   - Network:      http://[IP]:3000
+</span><span class="code-line line-number" line="5">
+</span><span class="code-line line-number" line="6"> ✓ Starting...
+</span><span class="code-line line-number" line="7"> ✓ Ready in 484ms
+</span></code></pre>
+<h3>6. Crear el archivo .env en tu proyecto</h3>
+<ol>
+<li>En tu VPS, dentro de la carpeta de tu app (<code>/root/[proyecto]</code>):</li>
+</ol>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">vi .env
+</span></code></pre>
+<p>Ejemplo:</p>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">NODE_ENV=production
+</span><span class="code-line line-number" line="2">NEXT_PUBLIC_API_URL=https://api.midominio.com
+</span><span class="code-line line-number" line="3">DATABASE_URL=mysql://user:pass@localhost:3306/dbname
+</span></code></pre>
+<ol start="2">
+<li>Reconstruir la app cuando cambies el `.env``
+Next.js lee el .env en build time, así que cada vez que lo modifiques, debes volver a construir:</li>
+</ol>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">npm run build
+</span><span class="code-line line-number" line="2">npm start
+</span></code></pre>
+<h3>7. Configurar un proceso en segundo plano (opcional pero recomendado)</h3>
+<p>Usa PM2 para que la app siga corriendo si cierras la sesión SSH:</p>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">sudo npm install -g pm2
+</span><span class="code-line line-number" line="2">pm2 start npm --name "mi-app-next" -- start
+</span><span class="code-line line-number" line="3">pm2 save
+</span><span class="code-line line-number" line="4">pm2 startup
+</span></code></pre>
+<p>Mas información sobre pm2: <a href="https://help.clouding.io/hc/es/articles/4402736917394-C%C3%B3mo-usar-PM2-para-gestionar-una-app-en-Node-js" rel="noopener noreferrer" target="_blank">https://help.clouding.io/hc/es/articles/4402736917394-C%C3%B3mo-usar-PM2-para-gestionar-una-app-en-Node-js</a></p>
+<h3>8. Configurar Nginx como reverse proxy (para usar tu dominio y HTTPS)</h3>
+<ol>
+<li>Instala Nginx:</li>
+</ol>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">sudo apt install nginx -y
+</span></code></pre>
+<ol start="2">
+<li>Configura el archivo de sitio (<code>/etc/nginx/sites-available/mi-app</code>):</li>
+</ol>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">server {
+</span><span class="code-line line-number" line="2">    listen 80;
+</span><span class="code-line line-number" line="3">    server_name midominio.com www.midominio.com;
+</span><span class="code-line line-number" line="4">
+</span><span class="code-line line-number" line="5">    location / {
+</span><span class="code-line line-number" line="6">        proxy_pass http://localhost:3000;
+</span><span class="code-line line-number" line="7">        proxy_http_version 1.1;
+</span><span class="code-line line-number" line="8">        proxy_set_header Upgrade $http_upgrade;
+</span><span class="code-line line-number" line="9">        proxy_set_header Connection 'upgrade';
+</span><span class="code-line line-number" line="10">        proxy_set_header Host $host;
+</span><span class="code-line line-number" line="11">        proxy_cache_bypass $http_upgrade;
+</span><span class="code-line line-number" line="12">    }
+</span><span class="code-line line-number" line="13">}
+</span></code></pre>
+<ol start="3">
+<li>Habilita el sitio:</li>
+</ol>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">sudo ln -s /etc/nginx/sites-available/mi-app /etc/nginx/sites-enabled/
+</span><span class="code-line line-number" line="2">sudo nginx -t
+</span><span class="code-line line-number" line="3">sudo systemctl restart nginx
+</span></code></pre>
+<ol start="4">
+<li>Instala <em>Certbot</em> para HTTPS:</li>
+</ol>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">sudo apt install certbot python3-certbot-nginx -y
+</span><span class="code-line line-number" line="2">sudo certbot --nginx -d midominio.com -d www.midominio.com
+</span></code></pre>
+<p>Con esto, tu app Next.js debería estar corriendo en Clouding.io con tu dominio y HTTPS.</p>
+<h4>Troubleshooting</h4>
+<p>Activar la el acceso via IP sin nombre de dominio aun?</p>
+<p>Usar Nginx como reverse proxy</p>
+<p>No es muy práctico exponer el puerto 3000. Lo normal es:</p>
+<p>Dejar Next.js corriendo en localhost:3000.</p>
+<p>Configurar Nginx para que escuche en el puerto 80 (y 443 con HTTPS) y redirija las peticiones al 3000.</p>
+<p>Ejemplo de config /etc/nginx/sites-available/NOMBRE:</p>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">server {
+</span><span class="code-line line-number" line="2">    listen 80;
+</span><span class="code-line line-number" line="3">    server_name 200.234.23X.XXX tu-dominio.com;
+</span><span class="code-line line-number" line="4">
+</span><span class="code-line line-number" line="5">    location / {
+</span><span class="code-line line-number" line="6">        proxy_pass http://127.0.0.1:3000;
+</span><span class="code-line line-number" line="7">        proxy_http_version 1.1;
+</span><span class="code-line line-number" line="8">        proxy_set_header Upgrade $http_upgrade;
+</span><span class="code-line line-number" line="9">        proxy_set_header Connection 'upgrade';
+</span><span class="code-line line-number" line="10">        proxy_set_header Host $host;
+</span><span class="code-line line-number" line="11">        proxy_cache_bypass $http_upgrade;
+</span><span class="code-line line-number" line="12">    }
+</span><span class="code-line line-number" line="13">}
+</span></code></pre>
+<p>Activar config:</p>
+<pre><code class="code-highlight"><span class="code-line line-number" line="1">sudo ln -s /etc/nginx/sites-available/accessiblai /etc/nginx/sites-enabled/
+</span><span class="code-line line-number" line="2">sudo nginx -t
+</span><span class="code-line line-number" line="3">sudo systemctl restart nginx
+</span></code></pre>
+<p>Con eso podrás abrir tu app directamente en <a href="http://200.234.23X.XXX" rel="noopener noreferrer" target="_blank">http://200.234.23X.XXX</a> (y luego añadir HTTPS con Let’s Encrypt).</p>

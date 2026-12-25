@@ -1,0 +1,19 @@
+<p>React has a powerful composition model, and the React Team <strong>recommends to use composition instead of inheritance to reuse code between components</strong>.
+However, there can be cases where inheritance is preferred to composition like reusing a particular functionality of a component than the component itself.</p>
+<p>As you know, in OOP inheritance emans that classes and objects inherit properties and behaviors from their parent.</p>
+<p>Many times, a parent component doesn't know about its children, think in a sidebar or an alert box component, so we can use composition as a powerful tool to reuse code and share props between components.</p>
+<p>Composition uses the children prop to pass the all the elements, see:</p>
+<pre class="language-javascript"><code class="language-javascript code-highlight"><span class="code-line line-number" line="1"><span class="token keyword">const</span> <span class="token function-variable function"><span class="token maybe-class-name">AlertBox</span></span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token parameter">props</span><span class="token punctuation">)</span> <span class="token arrow operator">=></span> <span class="token punctuation">(</span>
+</span><span class="code-line line-number" line="2">  <span class="token operator">&#x3C;</span>div className<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">'alertbox alertbox__'</span> <span class="token operator">+</span> props<span class="token punctuation">.</span><span class="token property-access">type</span><span class="token punctuation">}</span><span class="token operator">></span>
+</span><span class="code-line line-number" line="3">    <span class="token punctuation">{</span>props<span class="token punctuation">.</span><span class="token property-access">children</span><span class="token punctuation">}</span> <span class="token comment">// will renders: &#x3C;p>This is just a dummy message!&#x3C;/p></span>
+</span><span class="code-line line-number" line="4">  <span class="token operator">&#x3C;</span><span class="token operator">/</span>div<span class="token operator">></span>
+</span><span class="code-line line-number" line="5"><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line line-number" line="6">
+</span><span class="code-line line-number" line="7"><span class="token keyword">const</span> <span class="token function-variable function">loreIpsum</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=></span> <span class="token punctuation">(</span>
+</span><span class="code-line line-number" line="8">  <span class="token operator">&#x3C;</span><span class="token maybe-class-name">AlertBox</span> type<span class="token operator">=</span><span class="token string">"error"</span><span class="token operator">></span>
+</span><span class="code-line line-number" line="9">    <span class="token operator">&#x3C;</span>p<span class="token operator">></span><span class="token maybe-class-name">This</span> is just a dummy message<span class="token operator">!</span><span class="token operator">&#x3C;</span><span class="token operator">/</span>p<span class="token operator">></span>
+</span><span class="code-line line-number" line="10">  <span class="token operator">&#x3C;</span><span class="token operator">/</span><span class="token maybe-class-name">AlertBox</span><span class="token operator">></span>
+</span><span class="code-line line-number" line="11"><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line line-number" line="12">
+</span></code></pre>
+<p>Also, using composition is a simple way to avoid props drilling when we have just a few nesting components.</p>

@@ -1,0 +1,101 @@
+.projects {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: clamp(7.2rem, 9vw, 12rem) var(--page-gutter) 0;
+}
+
+.featured {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.8rem 4.8rem;
+  padding: clamp(2.2rem, 3.4vw, 4rem);
+  border: 1px solid var(--color-accent);
+  border-radius: 2rem;
+  background: var(--color-panel);
+}
+
+.column {
+  flex: 1 1 38rem;
+  min-width: 0;
+}
+
+.featuredTitle {
+  margin: 0 0 1.4rem;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.featuredText {
+  margin: 0 0 1.4rem;
+  color: var(--color-text-soft);
+}
+
+.result {
+  margin: 0 0 1.8rem;
+  color: var(--color-text-faint);
+  font-size: 1.5rem;
+}
+
+.link {
+  display: inline-block;
+  padding: 0.9rem 0;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.agents {
+  margin: 0;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.agent {
+  display: flex;
+  gap: 1.4rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.agentName {
+  flex: 0 0 11.6rem;
+  color: var(--color-peach);
+}
+
+.agentText {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--color-text-soft);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
+  gap: 4rem 2.8rem;
+  margin-top: 4rem;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  border-radius: 1.4rem;
+  object-fit: cover;
+}
+
+.cardTitle {
+  margin: 1.8rem 0 0.8rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cardText {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1.5rem;
+}

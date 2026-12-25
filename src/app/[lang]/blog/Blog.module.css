@@ -1,0 +1,108 @@
+.header {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: clamp(4rem, 6vw, 7.2rem) var(--page-gutter) clamp(3.6rem, 5vw, 5.6rem);
+}
+
+.lead {
+  max-width: 38em;
+  margin: 0;
+  color: var(--color-text-reading);
+  font-family: var(--font-reading);
+  font-size: clamp(1.9rem, 2vw, 2.2rem);
+  line-height: 1.6;
+}
+
+.featuredSection {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
+
+.featured {
+  padding: clamp(2.4rem, 4vw, 4.8rem);
+  border: 1px solid var(--color-accent);
+  border-radius: 2rem;
+  background: var(--color-panel);
+}
+
+.featuredMeta {
+  margin: 0 0 1.4rem;
+  color: var(--color-text-faint);
+  font-size: 1.5rem;
+}
+
+.featuredTitle {
+  margin: 0 0 1.6rem;
+  font-size: clamp(2.5rem, 3.6vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.featuredLink {
+  text-decoration: none;
+}
+
+.featuredText {
+  max-width: 40em;
+  margin: 0 0 2rem;
+  color: var(--color-text-reading);
+  font-family: var(--font-reading);
+  font-size: 1.9rem;
+  line-height: 1.6;
+}
+
+.list {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: clamp(4.8rem, 6vw, 8rem) var(--page-gutter) clamp(6.4rem, 8vw, 10.4rem);
+}
+
+.tagList {
+  padding-top: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 3.2rem;
+}
+
+.filter,
+.moreButton {
+  border: 1px solid var(--color-line-button);
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-text);
+  }
+}
+
+.filter {
+  min-height: 4.4rem;
+  padding: 0.8rem 1.8rem;
+  font-size: 1.5rem;
+
+  &[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-background);
+  }
+}
+
+.more {
+  padding-top: 2.8rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.moreButton {
+  padding: 1.1rem 2.2rem;
+  font-weight: 500;
+}

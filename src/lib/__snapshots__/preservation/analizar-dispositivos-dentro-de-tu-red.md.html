@@ -1,0 +1,68 @@
+<p>Cómo detectar equipos conectados a nuestra red privada para luego poder analizar sus puertos abiertos y sus vulnerabiloidades.</p>
+<h3>0. Detectar equipos conectados a nuestra red con ARP-SCAN</h3>
+<p>Este paso lo puedes omitir.
+En primer lugar detectamos nuestra interfaz de red: <code>ifconfig</code></p>
+<p>En Linux:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1"><span class="token function">ifconfig</span>
+</span></code></pre>
+<p>o</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1"><span class="token function">ip</span> addr show
+</span></code></pre>
+<p>En macOS:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1"><span class="token function">ifconfig</span>
+</span></code></pre>
+<p>En Windows:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1">ipconfig
+</span></code></pre>
+<p>Y Busca la interfaz que te interesa (por ejemplo, <code>en0</code> suele ser el Wi-Fi o el Ethernet principal).</p>
+<p>Una vez tengamos la interfaz de red (asumimos que es <code>en0</code>), lanzamos el siguiente comando de arp:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1"> arp-scan <span class="token parameter variable">-I</span> en0 <span class="token parameter variable">--localnet</span>
+</span></code></pre>
+<p>Donde:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1">- <span class="token variable"><span class="token variable">`</span><span class="token parameter variable">-I</span><span class="token variable">`</span></span> o <span class="token variable"><span class="token variable">`</span><span class="token parameter variable">--interface</span><span class="token variable">`</span></span>es la interfaz, es decir <span class="token variable"><span class="token variable">`</span>en0<span class="token variable">`</span></span>
+</span><span class="code-line line-number" line="2">- <span class="token variable"><span class="token variable">`</span><span class="token parameter variable">-L</span><span class="token variable">`</span></span> o <span class="token variable"><span class="token variable">`</span><span class="token parameter variable">--localnet</span><span class="token variable">`</span></span> le indica a la herramienta que genere de forma automática el rango de direcciones IP a escanear basándose en la dirección IP y la máscara de red configuradas en la interfaz de red seleccionada
+</span></code></pre>
+<p>La opción <code>--interface</code> (o -i) y <code>--localnet</code> se suelen usar juntas para especificar por qué tarjeta de red se realizará el rastreo.</p>
+<p>¿Qué hace?</p>
+<ul>
+<li>Calcula el rango local: Lee la configuración de tu tarjeta de red (por ejemplo, si tu IP es <code>192.168.1.50</code> y la máscara es <code>255.255.255.0</code>) y define el objetivo como toda esa subred (<code>192.168.1.0/24</code>).</li>
+<li>Envía paquetes ARP (<em>Address Resolution Protocol</em>) a cada dirección IP dentro de ese segmento local para ver qué dispositivos responden.</li>
+<li>Devuelve una lista con las direcciones IP activas, sus direcciones MAC físicas y el fabricante de la tarjeta de red asociado.</li>
+</ul>
+<p>Un ejemplo de la salida que devuelve el comando sería el siguiente:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1">Interface: en0, type: EN10MB, MAC: <span class="token number">66</span>:93:37:**:**:**, IPv4: <span class="token number">192.168</span>.1.34
+</span><span class="code-line line-number" line="2">Starting arp-scan <span class="token number">1.10</span>.0 with <span class="token number">256</span> hosts <span class="token punctuation">(</span>https://github.com/royhills/arp-scan<span class="token punctuation">)</span>
+</span><span class="code-line line-number" line="3"><span class="token number">192.168</span>.1.38	b6:7d:8b:**:**:**	<span class="token punctuation">(</span>Unknown: locally administered<span class="token punctuation">)</span>
+</span><span class="code-line line-number" line="4"><span class="token number">192.168</span>.1.43	<span class="token number">90</span>:45:28:**:**:**	<span class="token punctuation">(</span>Unknown<span class="token punctuation">)</span>
+</span><span class="code-line line-number" line="5"><span class="token number">192.168</span>.1.63	<span class="token number">44</span>:00:49:**:**:**	Amazon Technologies Inc.
+</span><span class="code-line line-number" line="6"><span class="token number">192.168</span>.1.43	<span class="token number">90</span>:45:28:**:**:**	<span class="token punctuation">(</span>Unknown<span class="token punctuation">)</span> <span class="token punctuation">(</span>DUP: <span class="token number">2</span><span class="token punctuation">)</span>
+</span><span class="code-line line-number" line="7"><span class="token number">192.168</span>.1.38	b6:7d:8b:**:**:**	<span class="token punctuation">(</span>Unknown: locally administered<span class="token punctuation">)</span> <span class="token punctuation">(</span>DUP: <span class="token number">2</span><span class="token punctuation">)</span>
+</span><span class="code-line line-number" line="8"><span class="token number">192.168</span>.1.63	<span class="token number">44</span>:00:49:**:**:**	Amazon Technologies Inc. <span class="token punctuation">(</span>DUP: <span class="token number">2</span><span class="token punctuation">)</span>
+</span><span class="code-line line-number" line="9"><span class="token number">192.168</span>.1.137	f0:03:8c:**:**:**	AzureWave Technology Inc.
+</span></code></pre>
+<blockquote>
+<p><strong>Nota:</strong> En el ejemplo anterior se han ocultado con asteriscos los tres últimos octetos de cada dirección MAC. Los tres primeros octetos (los 6 primeros dígitos hexadecimales) forman el <strong>OUI</strong> (<em>Organizationally Unique Identifier</em>), que identifica al fabricante de la tarjeta de red, mientras que los tres últimos identifican al dispositivo concreto. Por eso arp-scan puede mostrar el fabricante (por ejemplo, <em>Amazon Technologies Inc.</em>) aunque enmascaremos la parte final.</p>
+</blockquote>
+<p>Ya sabemos las máquinas conectadas a nustar red local, y por su número de MAC física sabemos el fabricante, por lo que la podemos identificar al vuelo.</p>
+<h3>1. Escaneo de puertos abiertos de nuestra máquina objetivo (nmap)</h3>
+<p>Una vez localizada la dirección IP de la máquina objetivo, haremos un escaneo de puertos para detectar qué puertos tiene abiertos dicha máquina.</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1"><span class="token function">sudo</span> nmap -p- <span class="token parameter variable">-sS</span> <span class="token parameter variable">-sC</span> <span class="token parameter variable">-sV</span> <span class="token number">192.168</span>.1.137
+</span></code></pre>
+<p>Donde:</p>
+<ul>
+<li><code>-p-</code> → escanea todos los puertos TCP (1–65535).
+<ul>
+<li><code>-p 80</code> → solo el puerto 80.</li>
+<li><code>-p 80,443</code> → puertos 80 y 443.</li>
+<li><code>-p 1-1000</code> → puertos del 1 al 1000.</li>
+<li><code>-p-</code> → todos los puertos, 1–65535.</li>
+</ul>
+</li>
+<li><code>-Ss</code> → SYN scan.</li>
+<li><code>-sC</code> → ejecuta los scripts NSE predeterminados.</li>
+<li><code>-sV</code> → intenta identificar versiones de los servicios</li>
+</ul>
+<p>He detectado el puerto 80 como abierto, así que puedo volver a usar nmap para buscar vulnerabildades:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1">nmap <span class="token parameter variable">-p</span> <span class="token number">80</span> <span class="token parameter variable">--script</span> vuln <span class="token number">192.168</span>.1.137
+</span></code></pre>
+<p>WIP</p>

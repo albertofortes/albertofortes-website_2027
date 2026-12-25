@@ -1,0 +1,36 @@
+<p>Are trying to clode a git repo into your private or VPS server and getting this error:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1">root@XXX:~<span class="token comment"># git clone git@github.com:USER/PROJECT.git Cloning into 'XXX'... git@github.com: Permission denied (publickey). fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists.</span>
+</span></code></pre>
+<p>This error indicates that your VPS does not have access to the repository via SSH, meaning that GitHub does not recognise your server's public key. Let's go through the steps to fix this:</p>
+<h3>1. Check if your VPS has an SSH key</h3>
+<p>Run</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1">ssh-keygen <span class="token parameter variable">-t</span> ed25519 <span class="token parameter variable">-C</span> <span class="token string">"your_email@example.com"</span>
+</span></code></pre>
+<p>If you don’t see files like <code>id_rsa</code> or <code>id_ed25519</code>, it means no SSH key has been generated yet.</p>
+<h3>2. Generate a new SSH key (if none exists)</h3>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1">ssh-keygen <span class="token parameter variable">-t</span> ed25519 <span class="token parameter variable">-C</span> <span class="token string">"your_email@example.com"</span>
+</span></code></pre>
+<ul>
+<li>Press Enter to accept the default path (/root/.ssh/id_ed25519)</li>
+<li>Optional: add a passphrase or leave it empty.</li>
+</ul>
+<p>Then make sure the SSH agent is running:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1"><span class="token builtin class-name">eval</span> <span class="token string">"<span class="token variable"><span class="token variable">$(</span>ssh-agent <span class="token parameter variable">-s</span><span class="token variable">)</span></span>"</span>
+</span><span class="code-line line-number" line="2">ssh-add ~/.ssh/id_ed25519
+</span></code></pre>
+<h3>3. Add the public key to GitHub</h3>
+<p>First, copy the public key:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1"><span class="token function">cat</span> ~/.ssh/id_ed25519.pub
+</span></code></pre>
+<p>Then go to GitHub → Settings → SSH and GPG keys → New SSH key and paste the key.</p>
+<h3>4. Test the connection to GitHub</h3>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1"><span class="token function">ssh</span> <span class="token parameter variable">-T</span> git@github.com
+</span></code></pre>
+<p>If it works, you’ll see something like:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1"><span class="token function">git</span> clone git@github.com:albertofortes/accessiblAI.git
+</span></code></pre>
+<h3>5. Clone the repository</h3>
+<p>Now you can run:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1"><span class="token function">git</span> clone git@github.com:<span class="token punctuation">[</span><span class="token environment constant">USER</span><span class="token punctuation">]</span>/<span class="token punctuation">[</span>PROJECT<span class="token punctuation">]</span>.git
+</span></code></pre>
+<p>It should work without any issues.</p>

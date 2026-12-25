@@ -1,0 +1,54 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.8rem;
+  padding: 2.2rem 0;
+  border-top: 1px solid var(--color-line);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.meta {
+  flex: 0 0 19rem;
+  margin: 0;
+  color: var(--color-text-faint);
+  font-size: 1.5rem;
+}
+
+.topic {
+  display: block;
+  color: var(--color-peach);
+}
+
+.content {
+  flex: 1 1 42rem;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.8rem, 2vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.link {
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+}
+
+.subtitle {
+  margin: 0.6rem 0 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-reading);
+  font-size: 1.7rem;
+  line-height: 1.5;
+}
