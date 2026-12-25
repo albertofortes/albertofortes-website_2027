@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
@@ -17,8 +17,9 @@ import { LocaleProvider } from './[lang]/context/LocaleContext'
 import { NavigationProvider } from './[lang]/context/NavigationContext'
 import { getDictionary, type Locale } from './[lang]/dictionaries'
 import { getPostsForLocale, getTranslationMap } from '@/lib/blog'
+import * as projects from '@/lib/projects'
 import { getCase, type Project } from '@/lib/projects'
-import { SITE_URL } from '@/lib/site'
+import { SHARE_IMAGE, SITE_URL } from '@/lib/site'
 
 const route = vi.hoisted(() => ({ path: '/' }))
 vi.mock('server-only', () => ({}))
@@ -232,6 +233,42 @@ describe('project page from markdown', () => {
     expect(title).toBe(`${project.title} | Alberto Fortes`)
     expect(description).toBe(project.summary)
     expect(Object.keys(alternates!.languages!)).toEqual(['es', 'en', 'x-default'])
+  })
+})
+
+describe('project written in one language', () => {
+  const params = () => withParams({ lang: 'en', slug: 'single' })
+  const minimal = { title: 'Título', summary: 'Resumen', lang: 'es' as const, languages: ['es' as const], body: 'Texto' }
+  const mockCase = (data = {}) => vi.spyOn(projects, 'getCase').mockReturnValue({ ...minimal, ...data })
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('omits what is missing and uses the reading styles (spec 012, 2.2, 2.4)', async () => {
+    mockCase()
+    const html = await render('en', '/en/projects/single', await ProjectPage(params()))
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'))
+    expect(count(main, /<section/g)).toBe(1)
+    expect(main).not.toMatch(/<dl|<ol|<button|undefined/)
+    expect(attributes(main, /href="([^"]+)"/g)).toEqual(['/en#projects'])
+    expect(main).toMatch(/<div lang="es" class="[^"]*prose/)
+  })
+
+  it('marks its facts, but not the labels of the page (spec 012, 1.6)', async () => {
+    mockCase({ role: 'Autor', facts: [{ term: 'Entorno', value: 'Local' }] })
+    const html = await render('en', '/en/projects/single', await ProjectPage(params()))
+    expect(html).toMatch(/<dt class="[^"]*">Role<\/dt><dd[^>]* lang="es">Autor/)
+    expect(html).toMatch(/<dt[^>]* lang="es">Entorno<\/dt><dd[^>]* lang="es">Local/)
+  })
+
+  it('declares its canonical, no hreflang and its image (spec 012, 5.2, 5.3)', async () => {
+    mockCase({ image: '/images/x.png', imageAlt: 'X' })
+    const own = await projectMetadata(params())
+    expect(own.alternates?.canonical).toBe(`${SITE_URL}/projects/single`)
+    expect(own.alternates?.languages).toBeUndefined()
+    expect(own.openGraph?.images).toEqual([{ url: '/images/x.png', alt: 'X' }])
+    mockCase()
+    expect((await projectMetadata(params())).openGraph?.images).toEqual([SHARE_IMAGE])
   })
 })
 

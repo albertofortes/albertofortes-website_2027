@@ -6,7 +6,6 @@ import { renderPost } from './markdown'
 import { placeholders } from './placeholders'
 
 const PROJECTS_DIR = path.join(process.cwd(), 'data', 'projects')
-const PUBLIC_DIR = path.join(process.cwd(), 'public')
 const LANGUAGES: PostLang[] = ['es', 'en']
 
 export interface Fact { term: string; value: string }
@@ -62,8 +61,12 @@ export function projectPath(slug: string): string {
 
 const isText = (value: unknown): value is string => typeof value === 'string' && value.trim() !== ''
 const isUrl = (value: unknown) => isText(value) && /^https?:\/\/\S+$/.test(value)
+const isFile = (file: string) => fs.statSync(file, { throwIfNoEntry: false })?.isFile() ?? false
+// The comment keeps the bundler from tracing the whole public/ folder
 const isImage = (value: unknown) =>
-  isText(value) && value.startsWith('/') && fs.existsSync(path.join(PUBLIC_DIR, value))
+  isText(value) && value.startsWith('/') && isFile(path.join(/*turbopackIgnore: true*/ process.cwd(), 'public', value))
+const isPost = (value: unknown) =>
+  isText(value) && isFile(path.join(process.cwd(), 'data', 'blog', `${value}.md`))
 
 /** A non-empty list whose items have every required key, and only text values. */
 const isListOf = (...keys: string[]) => (value: unknown) =>
@@ -83,7 +86,7 @@ const OPTIONAL_FIELDS: Record<Exclude<keyof ProjectData, 'title' | 'summary'>, (
   url: isUrl,
   image: isImage,
   imageAlt: isText,
-  article: isText,
+  article: isPost,
   facts: isListOf('term', 'value'),
   highlights: isListOf('name', 'text'),
   steps: isListOf('title', 'text'),
@@ -94,12 +97,41 @@ const OPTIONAL_FIELDS: Record<Exclude<keyof ProjectData, 'title' | 'summary'>, (
   different: isText,
 }
 
+/** YAML reads unquoted numbers as such, and empty keys as null. */
+function normalize(field: string, value: unknown): unknown {
+  if (field === 'year' && typeof value === 'number') return String(value)
+  if (!Array.isArray(value)) return value
+
+  return value.map((item) =>
+    item && typeof item === 'object'
+      ? Object.fromEntries(
+          Object.entries(item)
+            .filter(([, text]) => text !== null)
+            .map(([key, text]) => [key, typeof text === 'number' ? String(text) : text])
+        )
+      : item
+  )
+}
+
+/** Reads the frontmatter, or returns null with a warning when its YAML is broken. */
+function readFrontmatter(source: string, name: string) {
+  try {
+    // Passing options skips the cache, which hides the error the second time
+    return matter(source, {})
+  } catch (error) {
+    console.warn(`[projects] Skipping "${name}": invalid frontmatter. ${error instanceof Error ? error.message : error}`)
+    return null
+  }
+}
+
 /**
- * Parses a project file. Returns null when a required field is missing, and
+ * Parses a project file. Returns null when it is unusable, and
  * drops invalid optional fields. Both cases log a warning with `name`.
  */
 export function parseProject(source: string, name: string): { data: ProjectData; body: string } | null {
-  const { data: raw, content } = matter(source)
+  const file = readFrontmatter(source, name)
+  if (!file) return null
+  const { data: raw, content } = file
 
   for (const field of ['title', 'summary']) {
     if (!isText(raw[field])) {
@@ -110,8 +142,7 @@ export function parseProject(source: string, name: string): { data: ProjectData;
 
   const fields: Record<string, unknown> = { title: raw.title, summary: raw.summary }
   for (const [field, isValid] of Object.entries(OPTIONAL_FIELDS)) {
-    // YAML reads an unquoted year as a number
-    const value = field === 'year' && typeof raw.year === 'number' ? String(raw.year) : raw[field]
+    const value = normalize(field, raw[field])
     if (value === undefined || value === null) continue
     if (isValid(value)) fields[field] = value
     else console.warn(`[projects] "${name}": invalid "${field}", ignoring it`)

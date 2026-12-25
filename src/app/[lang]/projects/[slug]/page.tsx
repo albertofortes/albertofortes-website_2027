@@ -6,7 +6,6 @@ import FactList from '../../components/FactList'
 import SectionTitle from '../../components/SectionTitle'
 import prose from '../../components/Prose.module.css'
 import { getDictionary, hasLocale } from '../../dictionaries'
-import { getAllSlugs } from '@/lib/blog'
 import { getCase, getCaseLanguages, projectPath, renderCase } from '@/lib/projects'
 import { SHARE_IMAGE, absoluteUrl, buildAlternates, localizedPath, rssLink } from '@/lib/site'
 import { truncate } from '@/lib/truncate'
@@ -60,15 +59,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const heading = project.heading ?? [project.title]
   const facts = [
-    ...(project.role ? [{ term: t.role, value: project.role }] : []),
-    ...(project.year ? [{ term: t.year, value: project.year }] : []),
-    ...(project.facts ?? []),
+    ...(project.role ? [{ term: t.role, value: project.role, valueLang: textLang }] : []),
+    ...(project.year ? [{ term: t.year, value: project.year, valueLang: textLang }] : []),
+    ...(project.facts ?? []).map((fact) => ({ ...fact, termLang: textLang, valueLang: textLang })),
   ]
   const results = [
     { title: t.result.changed, text: project.changed },
     { title: t.result.different, text: project.different },
   ].filter(({ text }) => text)
-  const article = project.article && getAllSlugs().includes(project.article) ? project.article : undefined
 
   return (
     <main className={styles.page}>
@@ -150,9 +148,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
       )}
 
-      {article && (
+      {project.article && (
         <p className={styles.articleLink}>
-          <AppLink href={localizedPath(lang, `/blog/${article}`)} className={styles.accentLink}>{t.article}</AppLink>
+          <AppLink href={localizedPath(lang, `/blog/${project.article}`)} className={styles.accentLink}>{t.article}</AppLink>
         </p>
       )}
     </main>

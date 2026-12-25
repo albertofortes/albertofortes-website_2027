@@ -14,4 +14,4 @@
   - _Requirements: 4.4, 4.5_
 - [x] 7. Comparar capturas, pasar todas las comprobaciones y actualizar `tech.md`
   - _Requirements: 4.3_
-- [ ] 8. Revisión con el agente `reviewer`
+- [x] 8. Revisión con el agente `reviewer`

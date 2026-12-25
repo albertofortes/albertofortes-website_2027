@@ -78,6 +78,11 @@
   margin-top: 4rem;
 }
 
+/* A lone card would stretch over the whole row */
+.grid > :only-child {
+  max-width: 57.6rem;
+}
+
 .image {
   display: block;
   width: 100%;

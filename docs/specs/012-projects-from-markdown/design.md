@@ -17,7 +17,7 @@
 ### Decisiones
 
 - **Idiomas.** La tarjeta usa el archivo del idioma de la página o, si no existe, el del otro. La página usa el archivo que tenga caso, con la misma preferencia. Así, un caso escrito en un solo idioma responde en las dos URL y su canónica es la del idioma del texto.
-- **Titulares.** Un encabezado `## El / problema` del caso se muestra en dos líneas con la barra rosa. Sin ` / ` sale en una sola línea.
+- **Titulares.** Un encabezado `## El / problema` del caso se muestra en dos líneas con la barra rosa. Sin ` / ` sale en una sola línea. Solo se dividen los encabezados `##` de texto simple, sin negrita ni código.
 - **Orden de la página.** Cabecera, cuerpo, pasos, decisiones, resultado y artículo relacionado.
 - **Texto de relleno.** Sigue en `src/lib/placeholders.ts`, por slug. `projects.ts` lo usa solo en los campos que falten, y en producción no existe.
 - **Imágenes.** Son rutas de `public/`. Si el archivo no existe, se avisa y la tarjeta sale sin imagen.
@@ -25,11 +25,11 @@
 
 ## Error handling
 
-Un archivo sin `title` o `summary` se excluye y un campo opcional no válido se ignora. Las dos cosas dejan un aviso en consola y no detienen el build.
+Un archivo sin `title` o `summary`, o con el YAML mal escrito, se excluye y un campo opcional no válido se ignora. Las dos cosas dejan un aviso en consola y no detienen el build.
 
 ## Testing strategy
 
-Tests de validación, de reparto por idioma y del contenido real en `src/lib/projects.test.ts`; páginas renderizadas en `src/app/pages.test.tsx`; sitemap en `src/app/seo.test.ts`. El criterio 4.3 se comprueba a mano, comparando capturas de antes y después a 1280 y 390 px.
+Tests de validación, de reparto por idioma y del contenido real en `src/lib/projects.test.ts`; páginas renderizadas en `src/app/pages.test.tsx`; sitemap en `src/app/seo.test.ts`. El 4.4 se comprobó buscando textos y clases sin uso. El criterio 4.3 se comprueba a mano, comparando capturas de antes y después a 1280 y 390 px.
 
 ## Related ADRs
 
