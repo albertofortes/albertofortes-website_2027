@@ -1,8 +1,9 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import fc from 'fast-check'
 import robots from './robots'
 import sitemap from './sitemap'
 import { getAllPosts, getAllTagSlugs, getPostsForLocale } from '@/lib/blog'
+import * as projects from '@/lib/projects'
 import { buildRss, escapeXml } from '@/lib/rss'
 import { SITE_URL } from '@/lib/site'
 
@@ -13,8 +14,9 @@ describe('sitemap (spec 011, 9.1, 9.7)', () => {
   it('has every page once, on the www host', () => {
     expect(new Set(urls).size).toBe(urls.length)
     expect(urls.every((url) => url === `${SITE_URL}/` || url.startsWith(`${SITE_URL}/`))).toBe(true)
-    // home, blog, uses and the project, plus tags, in two languages; posts once
-    expect(urls).toHaveLength(8 + getAllTagSlugs().length * 2 + getAllPosts().length)
+    // home, blog, uses and tags in two languages; posts once; cases in one or two
+    const cases = Object.values(projects.getCaseLanguages()).flat()
+    expect(urls).toHaveLength(6 + cases.length + getAllTagSlugs().length * 2 + getAllPosts().length)
   })
 
   it('lists posts in the language they are written in', () => {
@@ -35,6 +37,17 @@ describe('sitemap (spec 011, 9.1, 9.7)', () => {
     for (const url of [es, en]) {
       expect(entries.find((entry) => entry.url === url)?.alternates?.languages).toEqual({ es, en })
     }
+  })
+})
+
+describe('projects in the sitemap (spec 012, 5.1)', () => {
+  it('has each case in the languages it is written in', () => {
+    const spy = vi.spyOn(projects, 'getCaseLanguages').mockReturnValue({ both: ['es', 'en'], single: ['en'] })
+    const urls = sitemap().map((entry) => entry.url).filter((url) => url.includes('/projects/'))
+    spy.mockRestore()
+    expect(urls).toEqual([
+      `${SITE_URL}/projects/both`, `${SITE_URL}/en/projects/both`, `${SITE_URL}/en/projects/single`,
+    ])
   })
 })
 

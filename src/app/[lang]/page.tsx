@@ -10,7 +10,8 @@ import Stats from './components/home/Stats'
 import Testimonials from './components/home/Testimonials'
 import { getDictionary, hasLocale } from './dictionaries'
 import { getPostsForLocale } from '@/lib/blog'
-import { SHARE_IMAGE, absoluteUrl, buildAlternates } from '@/lib/site'
+import { getProjects, projectPath } from '@/lib/projects'
+import { KIRO_PROJECT_PATH, SHARE_IMAGE, absoluteUrl, buildAlternates } from '@/lib/site'
 import styles from './Home.module.css'
 
 const LATEST_POSTS = 3
@@ -39,15 +40,17 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
   const es = getPostsForLocale('es')
   const en = getPostsForLocale('en')
+  const projects = getProjects('es')
+  const template = projects.find((project) => projectPath(project.slug) === KIRO_PROJECT_PATH)
 
   return (
     <main className={styles.home}>
       <Hero />
       <BrandMarquee />
       <About />
-      <FeaturedProjects />
+      <FeaturedProjects projectsByLocale={{ es: projects, en: getProjects('en') }} />
       {/* Each translated pair counts once, so both languages list the same number */}
-      <Stats postCount={es.length} />
+      <Stats agentCount={template?.highlights?.length ?? 0} postCount={es.length} />
       <Testimonials />
       <Experience />
       <LatestPosts postsByLocale={{ es: es.slice(0, LATEST_POSTS), en: en.slice(0, LATEST_POSTS) }} />

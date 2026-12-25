@@ -3,14 +3,13 @@
  *
  * It exists only outside production builds: `placeholders` is null there, so
  * the filler is neither rendered nor bundled. Replace an entry with real copy
- * in the dictionaries, then delete it from here.
+ * in the dictionaries or in `data/projects/`, then delete it from here.
  */
 const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.'
 const LOREM_SHORT = 'Lorem ipsum dolor sit amet.'
 const AUTHOR = 'Nombre Apellido, Empresa'
 
 const filler = {
-  featuredResult: LOREM_SHORT,
   testimonials: [
     { quote: LOREM, author: AUTHOR },
     { quote: LOREM_SHORT, author: AUTHOR },
@@ -18,12 +17,14 @@ const filler = {
   ],
   zinkia: { dates: 'AAAA a AAAA', text: LOREM_SHORT },
   brands: { dates: 'AAAA a AAAA', text: LOREM_SHORT },
-  project: {
-    role: LOREM_SHORT,
-    year: 'AAAA',
-    changed: LOREM,
-    different: LOREM_SHORT,
-  },
+  /** By project slug. Fields present in its markdown file win over these. */
+  projects: {
+    'kiro-agents-template': {
+      result: LOREM_SHORT,
+      changed: LOREM,
+      different: LOREM_SHORT,
+    },
+  } as Record<string, Partial<Record<'result' | 'changed' | 'different', string>>>,
 }
 
 export type Placeholders = typeof filler

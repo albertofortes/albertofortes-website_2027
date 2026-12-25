@@ -36,6 +36,12 @@
   line-height: 1.5;
 }
 
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
 .facts {
   --term-width: 9.2rem;
 
@@ -47,18 +53,42 @@
   padding-top: clamp(5.6rem, 7vw, 8.8rem);
 }
 
-.text,
 .note {
   max-width: 38em;
-  margin: 0;
+  margin: 2.4rem 0 0;
   color: var(--color-text-reading);
   font-family: var(--font-reading);
   font-size: 1.9rem;
   line-height: 1.6;
 }
 
-.note {
-  margin-top: 2.4rem;
+/* The headings of a case look like the section titles of the page */
+.page .case {
+  max-width: 72.2rem;
+  line-height: 1.6;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  h2 {
+    margin: 0 0 2.4rem;
+    font-size: clamp(2.8rem, 4vw, 4.6rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  > :not(:first-child):is(h2) {
+    margin-top: clamp(5.6rem, 7vw, 8.8rem);
+  }
+
+  [data-slash] {
+    color: var(--color-pink);
+    font-style: italic;
+    font-weight: 500;
+  }
 }
 
 .steps {

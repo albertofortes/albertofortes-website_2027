@@ -20,7 +20,7 @@ describe('alternatePath (spec 011, 6.8)', () => {
     expect(alternatePath('/blog/tag/kiro', 'es', translations)).toEqual({ href: '/en/blog/tag/kiro', reload: false })
   })
 
-  it('reloads projects', () => {
+  it('reloads projects, keeping the slug (spec 012, 2.6)', () => {
     expect(alternatePath('/projects/x', 'es', translations)).toEqual({ href: '/en/projects/x', reload: true })
   })
 })
