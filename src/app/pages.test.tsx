@@ -11,11 +11,13 @@ import CookiesPage, { generateMetadata as cookiesMetadata } from './[lang]/cooki
 import UsesPage, { generateMetadata as usesMetadata } from './[lang]/uses/page'
 import NotFound from './[lang]/not-found'
 import Header from './[lang]/components/Header'
+import FeaturedProjects from './[lang]/components/home/FeaturedProjects'
 import Footer from './[lang]/components/Footer'
 import { LocaleProvider } from './[lang]/context/LocaleContext'
 import { NavigationProvider } from './[lang]/context/NavigationContext'
 import { getDictionary, type Locale } from './[lang]/dictionaries'
 import { getPostsForLocale, getTranslationMap } from '@/lib/blog'
+import { getCase, type Project } from '@/lib/projects'
 import { SITE_URL } from '@/lib/site'
 
 const route = vi.hoisted(() => ({ path: '/' }))
@@ -28,9 +30,6 @@ vi.mock('next/navigation', async (original) => ({
 vi.mock('@/lib/markdown', () => ({
   renderPost: async () => ({ html: '<h2 id="a">A</h2><h2 id="b">B</h2>', toc: [{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }] }),
 }))
-// Next turns imported images into objects; Vite returns their URL
-vi.mock('../../public/images/blog/fito.jpg', () => ({ default: { src: '/fito.jpg', width: 1200, height: 630 } }))
-vi.mock('../../public/images/projects/warner-music-spain.jpg', () => ({ default: { src: '/warner-music-spain.jpg', width: 1200, height: 630 } }))
 
 const FEATURED = 'como-estructurar-tu-proyecto-con-ia-para-el-2027'
 const LINKEDIN = 'https://www.linkedin.com/in/albertofortes'
@@ -204,12 +203,57 @@ describe('project page', () => {
 
   it.each(LANGS)('exists in %s without Avallain (spec 011, 7.1, 7.2)', async (lang) => {
     const html = await render(lang, `/${lang}/projects/${slug}`, await ProjectPage(withParams({ lang, slug })))
-    expect(html).toContain((await getDictionary(lang)).kiroProject.lead)
+    expect(html).toContain(getCase(lang, slug)!.lead)
     expect(html).not.toMatch(/avallain/i)
   })
 
   it('rejects unknown projects (spec 011, 7.3)', async () => {
     await expect(ProjectPage(withParams({ lang: 'es', slug: 'nope' }))).rejects.toThrow('404')
+  })
+})
+
+describe('project page from markdown', () => {
+  it('shows steps, decisions, facts and the related post (spec 012, 2.3)', async () => {
+    const params = withParams({ lang: 'es', slug: 'kiro-agents-template' })
+    const html = await render('es', '/es/projects/kiro-agents-template', await ProjectPage(params))
+    const project = getCase('es', 'kiro-agents-template')!
+    for (const { title } of [...project.steps!, ...project.decisions!]) expect(html).toContain(`>${title}</h3>`)
+    expect(html).toContain(`href="${project.code}"`)
+    expect(html).toContain(`href="/blog/${project.article}"`)
+  })
+
+  it('has no page for a project without a case (spec 012, 2.5)', async () => {
+    await expect(ProjectPage(withParams({ lang: 'es', slug: 'warner-music-spain' }))).rejects.toThrow('404')
+  })
+
+  it('takes its metadata from the file (spec 012, 5.2, 5.3)', async () => {
+    const { title, description, alternates } = await projectMetadata(withParams({ lang: 'en', slug: 'kiro-agents-template' }))
+    const project = getCase('en', 'kiro-agents-template')!
+    expect(title).toBe(`${project.title} | Alberto Fortes`)
+    expect(description).toBe(project.summary)
+    expect(Object.keys(alternates!.languages!)).toEqual(['es', 'en', 'x-default'])
+  })
+})
+
+describe('project cards', () => {
+  const project = (slug: string, data: Partial<Project> = {}): Project => ({
+    slug, title: slug, summary: 'S', lang: 'es', hasCase: false, ...data,
+  })
+  const renderCards = (lang: Locale, projects: Project[]) =>
+    render(lang, `/${lang}`, <FeaturedProjects projectsByLocale={{ [lang]: projects }} />)
+
+  it('enlarge the first featured project and link only cases (spec 012, 3.2, 3.3)', async () => {
+    const html = await renderCards('en', [
+      project('one'), project('two', { featured: true, hasCase: true }), project('three', { featured: true, hasCase: true }),
+    ])
+    expect(attributes(html, /<h3[^>]*>(?:<a[^>]*>)?([^<]+)/g)).toEqual(['two', 'one', 'three'])
+    expect(attributes(html, /href="([^"]*\/projects\/[^"]+)"/g)).toEqual(['/en/projects/two', '/en/projects/three'])
+  })
+
+  it('show only text without an image, and mark the language (spec 012, 1.6, 3.4)', async () => {
+    const html = await renderCards('en', [project('one')])
+    expect(html).not.toContain('<img')
+    expect(html).toContain('<article lang="es">')
   })
 })
 

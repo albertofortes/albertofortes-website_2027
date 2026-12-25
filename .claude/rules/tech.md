@@ -26,6 +26,13 @@ Next.js 16 introduce cambios incompatibles en APIs, convenciones y estructura de
 - El HTML incrustado en el Markdown se conserva sin sanear: solo vale para contenido propio del repositorio
 - Imágenes en `public/images/`
 
+## Proyectos
+
+- Un Markdown por idioma en `data/projects/{es,en}/<slug>.md`, leídos en `src/lib/projects.ts`; el slug es el mismo en los dos idiomas
+- `title` y `summary` obligatorios; el resto de campos, todos opcionales, está en `ProjectData`
+- Con texto bajo el frontmatter, el proyecto tiene página en `/projects/<slug>`, enlace en la portada y entrada en el sitemap; sin él, solo tarjeta
+- `featured: true` lo muestra en grande y `order` lo coloca. Un encabezado `## El / problema` sale en dos líneas con la barra rosa
+
 ## Datos pendientes
 
 - El texto de relleno vive en `src/lib/placeholders.ts`: se ve en desarrollo y no existe en producción

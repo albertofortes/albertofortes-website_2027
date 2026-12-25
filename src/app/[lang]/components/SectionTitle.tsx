@@ -8,6 +8,7 @@ type SectionTitleProps = {
   as?: 'h1' | 'h2'
   size?: 'page' | 'project' | 'section' | 'compact'
   className?: string
+  lang?: string
 }
 
 export default function SectionTitle({
@@ -16,9 +17,10 @@ export default function SectionTitle({
   as: Tag = 'h2',
   size = 'section',
   className,
+  lang,
 }: SectionTitleProps) {
   return (
-    <Tag className={[styles.title, styles[size], className].filter(Boolean).join(' ')}>
+    <Tag lang={lang} className={[styles.title, styles[size], className].filter(Boolean).join(' ')}>
       {first}
       {second && (
         <>

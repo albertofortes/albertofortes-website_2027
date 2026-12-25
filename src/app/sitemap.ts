@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { getAllPosts, getAllTagSlugs, getTranslationMap } from '@/lib/blog'
 import { lastModified } from '@/lib/format-date'
-import { KIRO_PROJECT_PATH, absoluteUrl } from '@/lib/site'
+import { getCaseLanguages, projectPath } from '@/lib/projects'
+import { absoluteUrl } from '@/lib/site'
 
 /** Both language versions of a page, each pointing to the other. */
 function bilingual(path: string): MetadataRoute.Sitemap {
@@ -35,8 +36,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   })
 
+  // A case written in one language has a single canonical URL
+  const projects = Object.entries(getCaseLanguages()).flatMap(([slug, languages]) =>
+    languages.length > 1 ? bilingual(projectPath(slug)) : [{ url: absoluteUrl(languages[0], projectPath(slug)) }]
+  )
+
   return [
-    ...['/', '/blog', '/uses', KIRO_PROJECT_PATH].flatMap(bilingual),
+    ...['/', '/blog', '/uses'].flatMap(bilingual),
+    ...projects,
     ...posts,
     ...getAllTagSlugs().flatMap((tag) => bilingual(`/blog/tag/${tag}`)),
   ]

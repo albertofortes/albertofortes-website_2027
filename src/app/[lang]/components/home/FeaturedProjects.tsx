@@ -4,57 +4,75 @@ import Image from 'next/image'
 import AppLink from '../AppLink'
 import SectionTitle from '../SectionTitle'
 import { useLocale } from '../../context/LocaleContext'
-import { placeholders } from '@/lib/placeholders'
-import { KIRO_PROJECT_PATH, localizedPath } from '@/lib/site'
-import fitoImage from '../../../../../public/images/blog/fito.jpg'
-import warnerImage from '../../../../../public/images/projects/warner-music-spain.jpg'
+import type { Project } from '@/lib/projects'
+import { localizedPath } from '@/lib/site'
 import styles from './FeaturedProjects.module.css'
 
 const IMAGE_SIZES = '(max-width: 740px) 100vw, 560px'
 
-export default function FeaturedProjects() {
+export default function FeaturedProjects({ projectsByLocale }: { projectsByLocale: Record<string, Project[]> }) {
   const { locale, dictionary } = useLocale()
   const t = dictionary.home.projects
+  const projects = projectsByLocale[locale]
+  const featured = projects.find((project) => project.featured)
+  const others = projects.filter((project) => project !== featured)
+
+  const caseHref = ({ slug }: Project) => localizedPath(locale, `/projects/${slug}`)
+  // Only for texts in a language other than the page's
+  const textLang = ({ lang }: Project) => (lang === locale ? undefined : lang)
 
   return (
     <section id="projects" className={styles.projects}>
       <SectionTitle first={t.title[0]} second={t.title[1]} />
-      <article className={styles.featured}>
-        <div className={styles.column}>
-          <h3 className={styles.featuredTitle}>{t.featured.title}</h3>
-          <p className={styles.featuredText}>{t.featured.text}</p>
-          {placeholders && <p className={styles.result}>{placeholders.featuredResult}</p>}
-          <AppLink href={localizedPath(locale, KIRO_PROJECT_PATH)} className={styles.link}>
-            {t.featured.link}
-          </AppLink>
-        </div>
-        <ul className={`${styles.column} ${styles.agents}`}>
-          {t.featured.agents.map((agent) => (
-            <li key={agent.name} className={styles.agent}>
-              <span className={styles.agentName}>{agent.name}</span>
-              <span className={styles.agentText}>{agent.text}</span>
-            </li>
+      {featured && (
+        <article className={styles.featured} lang={textLang(featured)}>
+          <div className={styles.column}>
+            <h3 className={styles.featuredTitle}>{featured.title}</h3>
+            <p className={styles.featuredText}>{featured.summary}</p>
+            {featured.result && <p className={styles.result}>{featured.result}</p>}
+            {featured.hasCase && (
+              <AppLink href={caseHref(featured)} className={styles.link} lang={locale}>{t.link}</AppLink>
+            )}
+          </div>
+          {featured.highlights && (
+            <ul className={`${styles.column} ${styles.highlights}`}>
+              {featured.highlights.map(({ name, text }) => (
+                <li key={name} className={styles.highlight}>
+                  <span className={styles.highlightName}>{name}</span>
+                  <span className={styles.highlightText}>{text}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+      )}
+      {others.length > 0 && (
+        <div className={styles.grid}>
+          {others.map((project) => (
+            <article key={project.slug} lang={textLang(project)}>
+              {project.image && (
+                // The styles set the final size; these numbers only give the ratio
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt ?? ''}
+                  width={1200}
+                  height={720}
+                  sizes={IMAGE_SIZES}
+                  className={styles.image}
+                />
+              )}
+              <h3 className={styles.cardTitle}>
+                {project.hasCase ? (
+                  <AppLink href={caseHref(project)} className={styles.cardLink}>{project.title}</AppLink>
+                ) : (
+                  project.title
+                )}
+              </h3>
+              <p className={styles.cardText}>{project.summary}</p>
+            </article>
           ))}
-        </ul>
-      </article>
-      <div className={styles.grid}>
-        {[
-          { ...t.warner, image: warnerImage, position: 'top' },
-          { ...t.fito, image: fitoImage, position: 'left top' },
-        ].map(({ title, text, alt, image, position }) => (
-          <article key={title}>
-            <Image
-              src={image}
-              alt={alt}
-              sizes={IMAGE_SIZES}
-              className={styles.image}
-              style={{ objectPosition: position }}
-            />
-            <h3 className={styles.cardTitle}>{title}</h3>
-            <p className={styles.cardText}>{text}</p>
-          </article>
-        ))}
-      </div>
+        </div>
+      )}
     </section>
   )
 }

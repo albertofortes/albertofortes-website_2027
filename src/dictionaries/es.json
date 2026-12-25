@@ -15,10 +15,6 @@
       "title": "Uses | Alberto Fortes",
       "description": "Herramientas, software y hardware que uso a diario como desarrollador frontend y full stack.",
       "keywords": "Alberto Fortes, uses, herramientas, software, hardware, desarrollo web, setup"
-    },
-    "kiroProject": {
-      "title": "Plantilla de agentes para Kiro | Alberto Fortes",
-      "description": "Ocho agentes de rol acotado para construir software guiado por especificaciones."
     }
   },
   "header": {
@@ -147,55 +143,7 @@
         "Proyectos",
         "destacados"
       ],
-      "featured": {
-        "title": "Plantilla de desarrollo con agentes para Kiro",
-        "text": "Código abierto para arrancar proyectos guiados por especificaciones, con ocho agentes de rol acotado.",
-        "link": "Leer el caso completo",
-        "agents": [
-          {
-            "name": "product-spec",
-            "text": "Escribe la especificación"
-          },
-          {
-            "name": "architect",
-            "text": "Define la solución técnica"
-          },
-          {
-            "name": "qa",
-            "text": "Crea los tests desde los criterios"
-          },
-          {
-            "name": "developer",
-            "text": "Implementa lo especificado"
-          },
-          {
-            "name": "reviewer",
-            "text": "Revisa cada cambio"
-          },
-          {
-            "name": "security",
-            "text": "Audita la seguridad"
-          },
-          {
-            "name": "devops",
-            "text": "Prepara CI y entornos"
-          },
-          {
-            "name": "ai-eval",
-            "text": "Evalúa la calidad del modelo"
-          }
-        ]
-      },
-      "warner": {
-        "title": "Warner Music Spain",
-        "text": "Web oficial, 2020. WordPress a medida con API REST que marketing gestiona por su cuenta.",
-        "alt": "Portada de la web de Warner Music Spain"
-      },
-      "fito": {
-        "title": "Fito y Fitipaldis",
-        "text": "Lanzamiento de «Cada vez cadáver», 2021. React y Gatsby sobre un diseño de terceros.",
-        "alt": "Página de lanzamiento del disco Cada vez cadáver"
-      }
+      "link": "Leer el caso completo"
     },
     "stats": {
       "title": [
@@ -238,96 +186,19 @@
       "all": "Todos los artículos"
     }
   },
-  "kiroProject": {
-    "kind": "Código abierto",
-    "title": [
-      "Plantilla de agentes",
-      "para Kiro"
-    ],
-    "lead": "Un punto de partida para que un equipo de agentes de IA construya software sin improvisar: primero la especificación, después los tests y al final el código.",
+  "projectPage": {
     "code": "Ver el código en GitHub",
-    "facts": [
-      {
-        "term": "Entorno",
-        "value": "Kiro IDE"
-      },
-      {
-        "term": "Incluye",
-        "value": "8 agentes, 4 guías de contexto y plantillas"
-      }
-    ],
+    "website": "Visitar la web",
     "role": "Papel",
     "year": "Año",
-    "problem": {
-      "title": [
-        "El",
-        "problema"
-      ],
-      "text": "Pedir código a una IA sin acordar antes qué debe hacer es rápido y frágil. Los errores aparecen tarde, los tests validan lo que el código ya hace y nadie recuerda por qué se tomó cada decisión."
-    },
-    "how": {
-      "title": [
-        "Cómo",
-        "funciona"
-      ],
-      "steps": [
-        {
-          "title": "Requisitos",
-          "agent": "product-spec",
-          "text": "Criterios de aceptación escritos en lenguaje natural."
-        },
-        {
-          "title": "Diseño",
-          "agent": "architect",
-          "text": "Plan técnico y registro de cada decisión importante."
-        },
-        {
-          "title": "Pruebas",
-          "agent": "qa",
-          "text": "Tests que nacen de los criterios, no del código."
-        },
-        {
-          "title": "Desarrollo",
-          "agent": "developer",
-          "text": "Una rama y una propuesta de cambios por especificación."
-        },
-        {
-          "title": "Revisión",
-          "agent": "reviewer y security",
-          "text": "Leen y clasifican fallos, sin poder tocar el código."
-        },
-        {
-          "title": "Entrega y calidad",
-          "agent": "devops y ai-eval",
-          "text": "Integración, entornos y evaluación de las respuestas de la IA."
-        }
-      ],
-      "note": "Ningún cambio se da por bueno sin la aprobación de una persona."
-    },
-    "decisions": {
-      "title": [
-        "Decisiones",
-        "y motivos"
-      ],
-      "items": [
-        {
-          "title": "Si código y especificación no coinciden, se corrige antes la especificación",
-          "text": "Mantiene una sola fuente de verdad y exige aprobación humana."
-        },
-        {
-          "title": "El revisor solo puede leer",
-          "text": "Quien revisa no arregla. Así no hereda los sesgos de quien programó."
-        },
-        {
-          "title": "El contenido externo se trata como dato, nunca como instrucción",
-          "text": "Incluye archivos, respuestas de terceros y salidas de otros modelos. Reduce el riesgo de inyección de prompts."
-        },
-        {
-          "title": "Ninguna respuesta de IA llega a producción sin superar su umbral",
-          "text": "Se mide con un conjunto de evaluación: exactitud, fidelidad a las fuentes, latencia y coste."
-        }
-      ]
-    },
+    "steps": [
+      "Cómo",
+      "funciona"
+    ],
+    "decisions": [
+      "Decisiones",
+      "y motivos"
+    ],
     "result": {
       "title": [
         "Resultado",

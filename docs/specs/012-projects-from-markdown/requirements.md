@@ -1,6 +1,6 @@
 # Requirements — 012 Projects from Markdown
 
-**Status:** Draft, pendiente de aprobación · **Depends on:** 011
+**Status:** Approved · **Depends on:** 011
 
 ## Introduction
 
@@ -23,7 +23,7 @@ El aspecto de la portada y de la página de Kiro no cambia. Tampoco cambia ningu
 
 1. THE Sitio SHALL leer los Proyectos de `data/projects/{es,en}/*.md`.
 2. THE Sitio SHALL exigir en el frontmatter `title` y `summary`.
-3. THE Sitio SHALL aceptar en el frontmatter estos campos opcionales: `order`, `featured`, `kind`, `role`, `year`, `code` (URL del repositorio), `url` (web del proyecto), `image`, `imageAlt`, `facts`, `steps`, `decisions` y `highlights` (la lista que acompaña a la Tarjeta destacada).
+3. THE Sitio SHALL aceptar en el frontmatter estos campos opcionales: `order`, `featured`, `kind`, `role`, `year`, `code` (URL del repositorio), `url` (web del proyecto), `image`, `imageAlt`, `facts`, `steps`, `decisions` y `highlights` (la lista que acompaña a la Tarjeta destacada). Para conservar la página de Kiro (4.3) acepta además `heading` (titular en dos líneas), `lead`, `stepsNote`, `result`, `changed`, `different` y `article` (slug del artículo relacionado).
 4. IF falta un campo obligatorio, THEN THE Sitio SHALL excluir ese archivo y registrar un aviso con su nombre y el campo.
 5. IF un campo opcional no es válido, THEN THE Sitio SHALL ignorarlo y registrar un aviso.
 6. IF un Proyecto solo existe en un idioma, THEN THE Sitio SHALL mostrarlo en los dos, con el atributo `lang` del texto original.
@@ -83,5 +83,5 @@ El aspecto de la portada y de la página de Kiro no cambia. Tampoco cambia ningu
 
 ## Open questions
 
-1. **Warner y Fito sin página propia.** Propuesta: migran como Tarjeta sin enlace, igual que hoy. Tendrán página en cuanto se escriba su Caso.
-2. **Rama.** Propuesta: `spec/012-projects-from-markdown`, creada desde `spec/011-redesign`, con su propio PR.
+1. **Warner y Fito sin página propia.** Resuelta: migran como Tarjeta sin enlace, igual que hoy. Tendrán página en cuanto se escriba su Caso.
+2. **Rama.** Resuelta: `spec/012-projects-from-markdown`, creada desde `main`, con su propio PR.

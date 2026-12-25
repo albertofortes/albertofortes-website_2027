@@ -15,6 +15,7 @@ import {
 import { formatDate, isValidDate } from '@/lib/format-date'
 import { KIRO_PROJECT_PATH, SHARE_IMAGE, absoluteUrl, localizedPath, rssLink } from '@/lib/site'
 import { truncate } from '@/lib/truncate'
+import prose from '../../components/Prose.module.css'
 import styles from './BlogPost.module.css'
 
 type PostPageProps = { params: Promise<{ lang: string; slug: string }> }
@@ -133,7 +134,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
             </nav>
           )}
           <div className={styles.main}>
-            <article lang={postLang} className={styles.body} dangerouslySetInnerHTML={{ __html: contentHtml }} />
+            <article lang={postLang} className={prose.prose} dangerouslySetInnerHTML={{ __html: contentHtml }} />
             {tags.length > 0 && (
               <ul aria-label={t.tags} className={styles.tags}>
                 {tags.map(({ label, slug: tagSlug }) => (
