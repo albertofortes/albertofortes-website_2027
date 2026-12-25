@@ -21,12 +21,10 @@ const filler = {
   projects: {
     'kiro-agents-template': {
       result: LOREM_SHORT,
-      role: LOREM_SHORT,
-      year: 'AAAA',
       changed: LOREM,
       different: LOREM_SHORT,
     },
-  } as Record<string, Partial<Record<'result' | 'role' | 'year' | 'changed' | 'different', string>>>,
+  } as Record<string, Partial<Record<'result' | 'changed' | 'different', string>>>,
 }
 
 export type Placeholders = typeof filler

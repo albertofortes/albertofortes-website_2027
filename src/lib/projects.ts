@@ -22,8 +22,6 @@ export interface ProjectData {
   kind?: string             // shown next to the breadcrumb
   heading?: [string, string] // two-line page title, `title` by default
   lead?: string             // page introduction, `summary` by default
-  role?: string
-  year?: string
   code?: string             // repository URL
   url?: string              // website URL
   image?: string            // path in public/
@@ -80,8 +78,6 @@ const OPTIONAL_FIELDS: Record<Exclude<keyof ProjectData, 'title' | 'summary'>, (
   kind: isText,
   heading: (value) => Array.isArray(value) && value.length === 2 && value.every(isText),
   lead: isText,
-  role: isText,
-  year: isText,
   code: isUrl,
   url: isUrl,
   image: isImage,
@@ -97,9 +93,8 @@ const OPTIONAL_FIELDS: Record<Exclude<keyof ProjectData, 'title' | 'summary'>, (
   different: isText,
 }
 
-/** YAML reads unquoted numbers as such, and empty keys as null. */
-function normalize(field: string, value: unknown): unknown {
-  if (field === 'year' && typeof value === 'number') return String(value)
+/** In lists, YAML reads unquoted numbers as such, and empty keys as null. */
+function normalizeList(value: unknown): unknown {
   if (!Array.isArray(value)) return value
 
   return value.map((item) =>
@@ -142,7 +137,7 @@ export function parseProject(source: string, name: string): { data: ProjectData;
 
   const fields: Record<string, unknown> = { title: raw.title, summary: raw.summary }
   for (const [field, isValid] of Object.entries(OPTIONAL_FIELDS)) {
-    const value = normalize(field, raw[field])
+    const value = normalizeList(raw[field])
     if (value === undefined || value === null) continue
     if (isValid(value)) fields[field] = value
     else console.warn(`[projects] "${name}": invalid "${field}", ignoring it`)

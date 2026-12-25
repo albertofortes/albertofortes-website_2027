@@ -254,11 +254,10 @@ describe('project written in one language', () => {
     expect(main).toMatch(/<div lang="es" class="[^"]*prose/)
   })
 
-  it('marks its facts, but not the labels of the page (spec 012, 1.6)', async () => {
-    mockCase({ role: 'Autor', facts: [{ term: 'Entorno', value: 'Local' }] })
+  it('takes every fact from the file and marks its language (spec 012, 1.3, 1.6)', async () => {
+    mockCase({ facts: [{ term: 'Año', value: '2026' }] })
     const html = await render('en', '/en/projects/single', await ProjectPage(params()))
-    expect(html).toMatch(/<dt class="[^"]*">Role<\/dt><dd[^>]* lang="es">Autor/)
-    expect(html).toMatch(/<dt[^>]* lang="es">Entorno<\/dt><dd[^>]* lang="es">Local/)
+    expect(html).toMatch(/<dl lang="es"[^>]*><div[^>]*><dt[^>]*>Año<\/dt><dd[^>]*>2026<\/dd><\/div><\/dl>/)
   })
 
   it('declares its canonical, no hreflang and its image (spec 012, 5.2, 5.3)', async () => {

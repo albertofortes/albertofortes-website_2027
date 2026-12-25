@@ -9,6 +9,8 @@ lead: "Un punto de partida para que un equipo de agentes de IA construya softwar
 code: https://github.com/albertofortes/Kiro-sdd-agentic-scaffold
 article: como-estructurar-tu-proyecto-con-ia-para-el-2027
 facts:
+  - term: "Año"
+    value: 2026
   - term: "Entorno"
     value: "Kiro IDE"
   - term: "Incluye"

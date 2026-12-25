@@ -15,3 +15,5 @@
 - [x] 7. Comparar capturas, pasar todas las comprobaciones y actualizar `tech.md`
   - _Requirements: 4.3_
 - [x] 8. Revisión con el agente `reviewer`
+- [x] 9. Ficha de datos solo desde `facts`, sin `role` ni `year`
+  - _Requirements: 1.3, 4.5_

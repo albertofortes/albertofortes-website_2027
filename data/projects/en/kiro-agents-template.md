@@ -9,6 +9,8 @@ lead: "A starting point for a team of AI agents to build software without improv
 code: https://github.com/albertofortes/Kiro-sdd-agentic-scaffold
 article: how-to-structure-an-ai-project-in-2027
 facts:
+  - term: "Year"
+    value: 2026
   - term: "Tool"
     value: "Kiro IDE"
   - term: "Includes"

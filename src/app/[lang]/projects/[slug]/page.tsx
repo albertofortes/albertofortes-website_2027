@@ -58,11 +58,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const textLang = project.lang === lang ? undefined : project.lang
 
   const heading = project.heading ?? [project.title]
-  const facts = [
-    ...(project.role ? [{ term: t.role, value: project.role, valueLang: textLang }] : []),
-    ...(project.year ? [{ term: t.year, value: project.year, valueLang: textLang }] : []),
-    ...(project.facts ?? []).map((fact) => ({ ...fact, termLang: textLang, valueLang: textLang })),
-  ]
   const results = [
     { title: t.result.changed, text: project.changed },
     { title: t.result.different, text: project.different },
@@ -94,7 +89,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </div>
             )}
           </div>
-          {facts.length > 0 && <FactList facts={facts} className={styles.facts} />}
+          {project.facts && <FactList facts={project.facts} className={styles.facts} lang={textLang} />}
         </div>
       </header>
 

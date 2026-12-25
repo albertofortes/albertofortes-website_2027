@@ -189,8 +189,6 @@
   "projectPage": {
     "code": "See the code on GitHub",
     "website": "Visit the website",
-    "role": "Role",
-    "year": "Year",
     "steps": [
       "How it",
       "works"

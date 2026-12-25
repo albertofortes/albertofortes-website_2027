@@ -28,12 +28,12 @@ describe('parseProject', () => {
 
   it('reads the optional fields and the case (spec 012, 1.3)', () => {
     const parsed = parse(
-      'order: 2\nfeatured: true\nyear: 2026\nurl: https://example.com\nfacts:\n  - term: A\n    value: B\nsteps:\n  - title: A\n    text: B',
+      'order: 2\nfeatured: true\nurl: https://example.com\nfacts:\n  - term: A\n    value: B\nsteps:\n  - title: A\n    text: B',
       '\n## Hola\n'
     )
     expect(parsed).toEqual({
       data: {
-        title: 'T', summary: 'S', order: 2, featured: true, year: '2026', url: 'https://example.com',
+        title: 'T', summary: 'S', order: 2, featured: true, url: 'https://example.com',
         facts: [{ term: 'A', value: 'B' }], steps: [{ title: 'A', text: 'B' }],
       },
       body: '## Hola',
@@ -43,7 +43,7 @@ describe('parseProject', () => {
 
   it.each([
     'order: first', 'featured: "yes"', 'heading: [one]', 'code: "javascript:alert(1)"', 'url: example.com',
-    'image: /images/missing.jpg', 'image: /images', 'article: missing-post', 'steps: []', 'facts:\n  - term: A', 'decisions: text', 'role: 3',
+    'image: /images/missing.jpg', 'image: /images', 'article: missing-post', 'steps: []', 'facts:\n  - term: A', 'decisions: text', 'kind: 3',
   ])('ignores an invalid field and warns: %s (spec 012, 1.5)', (line) => {
     expect(parse(line)?.data).toEqual({ title: 'T', summary: 'S' })
     expect(warn).toHaveBeenCalledTimes(1)
@@ -125,16 +125,16 @@ describe('real projects (spec 012, 1.1, 4.1, 4.2)', () => {
   })
 
   it('fills missing facts only outside production (spec 012, 4.5)', async () => {
-    const yearIn = async (env: string) => {
+    const caseIn = async (env: string) => {
       vi.stubEnv('NODE_ENV', env)
       vi.resetModules()
       const fresh = await import('./projects')
-      const files = [file('kiro-agents-template', 'es', 'x', { role: 'Autor' })]
+      const files = [file('kiro-agents-template', 'es', 'x', { changed: 'Todo' })]
       return fresh.getCase('es', 'kiro-agents-template', files)
     }
-    expect(await yearIn('development')).toMatchObject({ role: 'Autor', year: 'AAAA' })
-    const production = await yearIn('production')
-    expect(production).toMatchObject({ role: 'Autor' })
-    expect(production).not.toHaveProperty('year')
+    expect(await caseIn('development')).toMatchObject({ changed: 'Todo', different: expect.stringContaining('Lorem') })
+    const production = await caseIn('production')
+    expect(production).toMatchObject({ changed: 'Todo' })
+    expect(production).not.toHaveProperty('different')
   })
 })
