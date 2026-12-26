@@ -13,6 +13,7 @@ export default function Experience() {
   const t = useLocale().dictionary.home.experience
 
   const jobs: Job[] = [
+    t.avallain,
     t.warner,
     { ...placeholders?.zinkia, ...t.zinkia },
     { ...placeholders?.brands, ...t.brands },

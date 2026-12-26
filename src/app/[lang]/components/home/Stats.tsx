@@ -9,7 +9,7 @@ export default function Stats({ agentCount, postCount }: { agentCount: number; p
   const t = home.stats
 
   const figures = [
-    { value: '20+', label: t.years },
+    { value: '25+', label: t.years },
     ...(agentCount > 0 ? [{ value: agentCount, label: t.agents }] : []),
     { value: postCount, label: t.posts },
   ]

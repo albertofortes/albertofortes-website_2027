@@ -163,19 +163,28 @@
     "experience": {
       "title": [
         "Trayectoria",
-        "profesional"
+        "resumida"
       ],
       "cv": "Ver CV en LinkedIn",
+      "avallain": {
+        "dates": "2015 - actualidad",
+        "title": "Avalllain (edTech).",
+        "text": "En estos más de once años he ocupado los puestos de desarrollador front-end senior, Team lead o actuálmente desarrollador de producto con IA agéntica."
+      },
       "warner": {
-        "dates": "2020 a 2021",
-        "title": "Desarrollador externo, Warner Music Spain",
-        "text": "Web oficial y lanzamiento de Fito y Fitipaldis."
+        "dates": "2015 a 2021",
+        "title": "Warner Music Spain (Industria musical)",
+        "text": "Diseñador web y desarrollador full-stack (Contratado como empresa colaboradora externa 25 horas semanales)"
       },
       "zinkia": {
-        "title": "Zinkia"
+        "dates": "2013 a 2015",
+        "title": "Zinkia (Productora Audivisual)",
+        "text": "Desarrollador full-stack. Javascript Game develloper (Phaser JS)"
       },
       "brands": {
-        "title": "Proyectos para Barceló, Riu, Salir.com y AECC"
+        "dates": "Desde 2001...",
+        "title": "He trabajado como freelance para proyectos para Barceló, Riu, etc... Y en empresas como Salir.com, The Cocktail, Telefónica...",
+        "text": "Visita mi Linkedin para ver toda mi experiencia profesional en IT."
       }
     },
     "notes": {
