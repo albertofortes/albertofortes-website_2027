@@ -76,8 +76,7 @@
   "home": {
     "hero": {
       "roles": [
-        "AI Product Engineer",
-        "full-stack AI developer"
+        "Agentic Full-Stack Product Engineer"
       ],
       "intro": "Desarrollador full stack de IA, especializado en agentes de IA y automatización de procesos. Creo aplicaciones web con React, TypeScript y Node.js, e integro modelos de lenguaje (LLM) como OpenAI, DeepSeek y Claude en tu producto. Diseño agentes de IA, sistemas RAG sobre tus documentos y flujos con n8n y MCP para reducir tareas repetitivas. Con experiencia senior en frontend, cuido la interfaz, la fiabilidad, la seguridad y el coste. Desarrollo desde el MVP hasta producción.",
       "contact": "Escríbeme",
