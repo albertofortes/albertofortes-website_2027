@@ -58,10 +58,10 @@ describe('robots (spec 011, 9.2)', () => {
 })
 
 describe('RSS (spec 011, 9.3)', () => {
-  it.each(['es', 'en'])('has the 38 posts listed in %s', (lang) => {
+  it.each(['es', 'en'])('has the 39 posts listed in %s', (lang) => {
     const feed = buildRss(lang, { title: 'T', description: 'D' }, getPostsForLocale(lang))
-    expect(feed.match(/<item>/g)).toHaveLength(38)
-    expect(feed.match(/<pubDate>/g)).toHaveLength(38)
+    expect(feed.match(/<item>/g)).toHaveLength(39)
+    expect(feed.match(/<pubDate>/g)).toHaveLength(39)
     expect(feed).not.toContain('Invalid Date')
     expect(feed).toContain('Fito &amp; Fitipaldis')
   })

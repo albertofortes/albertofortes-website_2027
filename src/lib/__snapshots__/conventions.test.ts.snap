@@ -1,11 +1,12 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`repository > keeps the 41 slugs, also those with typos (spec 011, 8.3) 1`] = `
+exports[`repository > keeps the 43 slugs, also those with typos (spec 011, 8.3) 1`] = `
 [
   "100-days-of-gatsby-challenge",
   "Showing-the-before-pseudo-class-of-a-hidden-div",
   "add-forms-to-gatsby-react-site-with-formik",
   "adding-ssh-to-VPS",
+  "agentic-ai-spec-driven-development-template-with-claude",
   "analizar-dispositivos-dentro-de-tu-red",
   "basic-react-hooks",
   "class-component-lifecycle",
@@ -34,6 +35,7 @@ exports[`repository > keeps the 41 slugs, also those with typos (spec 011, 8.3) 
   "how-to-use-gatsby-image-api-with-markdown",
   "instalacion-paso-a-paso-ubuntu-server",
   "javascript-closures-in-2-minutes",
+  "plantilla-ia-agentica-spec-driven-development-con-claude",
   "pop-drilling-reactjs-context-api",
   "progressive-web-apps-with-gatsby",
   "que-es-LLM-text-y-como-impacta-en-el-SEO-para-chats-de-IA",

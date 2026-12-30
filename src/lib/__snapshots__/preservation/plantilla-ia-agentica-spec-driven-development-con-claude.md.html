@@ -1,0 +1,173 @@
+<h3>Qué es el Spec-Driven Development (SDD) y por qué esta plantilla.</h3>
+<p>Con la IA podemos escribir código, ejecutar pruebas y modificar varios archivos simplemente pidiéndoselo al chat. Pero una sesión que empieza con <em>“implementa esta funcionalidad”</em> dependiendo demasiado de la memoria temporal del chat, de instrucciones no demasiado definodas y de decisiones tomadas mientras se genera el código.</p>
+<p>Ese problema no se resuelve con un prompt más largo, sino que se resuelve separando las decisiones y automatizando el flujo:</p>
+<ol>
+<li>Primero se define qué debe hacer el sistema.</li>
+<li>Después se diseña cómo encaja con el proyecto.</li>
+<li>Una vez definida la arquitectura, se crean las tareas y las pruebas. Sólo entonces se implementa.</li>
+</ol>
+<p>Finalmente, el resultado se revisa contra la especificación, no contra lo que el agente ha entendido por el camino. Esta forma de trabajar es lo que se denomina: <strong>Spec-Driven Development</strong> o desarrollo guiado por especificaciones.
+El mundo de la Ingeniería de la IA cambia muy deprisa, y ya hay voces críticas contra este modelo, no obstante para mi sigue siendo a día de hoy una forma muy ordenada de trabajar, y por eso lo sigo usando.</p>
+<p>La plantilla <a href="https://github.com/albertofortes/SDD-Agentic-Claude-boilerplate" rel="noopener noreferrer" target="_blank"><code>SDD-Agentic-Claude-boilerplate</code></a> convierte esa forma de trabajar en una estructura preparada para Claude Code. No es más que una boilerplate sobre la que empezar el proyecto sin tener que copiar a mano todos esos elementos que siempre usas, es una base de reglas, agentes, plantillas de documentos, un hook y una skill que puedes copiar al inicio de cualquier proyecto.</p>
+<p>Siguiendo el flujo propuesto en esta plantilla, <strong>la especificación aprobada manda, el código la demuestra y los agentes trabajan dentro de límites explícitos</strong>.</p>
+<h3>Qué contiene la plantilla</h3>
+<p>En su estado actual, el repositorio se organiza alrededor de dos carpetas, <code>.claude/</code> y <code>docs/templates/</code>, además de un <code>README.md</code>:</p>
+<pre class="language-text"><code class="language-text code-highlight"><span class="code-line line-number" line="1">.claude/
+</span><span class="code-line line-number" line="2">├── agents/
+</span><span class="code-line line-number" line="3">│   ├── architect.md
+</span><span class="code-line line-number" line="4">│   ├── developer.md
+</span><span class="code-line line-number" line="5">│   ├── devops.md
+</span><span class="code-line line-number" line="6">│   ├── product-spec.md
+</span><span class="code-line line-number" line="7">│   ├── qa.md
+</span><span class="code-line line-number" line="8">│   ├── reviewer.md
+</span><span class="code-line line-number" line="9">│   └── security.md
+</span><span class="code-line line-number" line="10">├── hooks/
+</span><span class="code-line line-number" line="11">│   └── check-requirements.sh
+</span><span class="code-line line-number" line="12">├── rules/
+</span><span class="code-line line-number" line="13">│   ├── design-system.md
+</span><span class="code-line line-number" line="14">│   ├── product.md
+</span><span class="code-line line-number" line="15">│   ├── security.md
+</span><span class="code-line line-number" line="16">│   ├── structure.md
+</span><span class="code-line line-number" line="17">│   └── tech.md
+</span><span class="code-line line-number" line="18">├── skills/
+</span><span class="code-line line-number" line="19">│   └── new-spec/
+</span><span class="code-line line-number" line="20">│       └── SKILL.md
+</span><span class="code-line line-number" line="21">└── settings.json
+</span><span class="code-line line-number" line="22">docs/
+</span><span class="code-line line-number" line="23">└── templates/
+</span><span class="code-line line-number" line="24">    ├── adr.md
+</span><span class="code-line line-number" line="25">    └── spec/
+</span><span class="code-line line-number" line="26">        ├── design.md
+</span><span class="code-line line-number" line="27">        ├── requirements.md
+</span><span class="code-line line-number" line="28">        └── tasks.md
+</span><span class="code-line line-number" line="29">AGENTS.md
+</span><span class="code-line line-number" line="30">CLAUDE.md
+</span><span class="code-line line-number" line="31">README.md
+</span><span class="code-line line-number" line="32">package.json
+</span></code></pre>
+<p>Cada carpeta cumple una responsabilidad concreta.</p>
+<h4>Las reglas son el contexto permanente</h4>
+<p>Los archivos de <code>.claude/rules/</code> establecen el contexto que Claude Code debe considerar en las tareas del proyecto:</p>
+<ul>
+<li><code>product.md</code>: problema, usuarios, alcance, métricas y preguntas abiertas del producto.</li>
+<li><code>tech.md</code>: stack tecnológico, comandos, convenciones y restricciones técnicas.</li>
+<li><code>structure.md</code>: nombres de directorios, archivos y convenciones de código.</li>
+<li><code>design-system.md</code>: diseño visual, tokens, tipografía y reglas responsive.</li>
+<li><code>security.md</code>: autenticación, autorización, datos personales, secretos y dependencias.</li>
+</ul>
+<p>La plantilla deja varios campos marcados como <code>[to be completed by the AI engineer]</code>. Tu debes rellenar estos huecos y adaptarlos a tu proyecto. En <code>security.md</code>, por ejemplo, autenticación, autorización, validación de entradas y datos no confiables están todavía en blanco ya que dependen del proyecto en sí.</p>
+<blockquote>
+<p>Conviene entender esto: la plantilla no conoce todavía tu producto, tu framework, tu base de datos ni tu sistema de diseño. Le da a Claude Code una disciplina y una forma de organizar el conocimiento, pero la configuración específica sigue siendo trabajo humano.</p>
+</blockquote>
+<p>También hay que hacer cumplir esta configuración. El texto de una regla no vale nada si se ignora, contradice al código o queda sin mantenimiento. Las reglas deben convertirse en la descripción operativa del proyecto y revisarse cuando cambien los fundamentos.</p>
+<h4>Los agentes especializados separan responsabilidades</h4>
+<p>La carpeta <code>.claude/agents/</code> define siete agentes de trabajo con entregables distintos:</p>
+<ul>
+<li><strong>product-spec</strong> convierte una idea en requisitos.</li>
+<li><strong>architect</strong> transforma requisitos aprobados en diseño y decisiones de arquitectura.</li>
+<li><strong>qa</strong> escribe las pruebas a partir de los criterios de aceptación.</li>
+<li><strong>developer</strong> ejecuta una tarea a la vez y implementa sólo lo que exige dicha tarea.</li>
+<li><strong>reviewer</strong> comprueba el resultado contra la especificación con un contexto limpio.</li>
+<li><strong>security</strong> audita autenticación, autorización, entradas, secretos, privacidad y inyección.</li>
+<li><strong>devops</strong> mantiene CI/CD, entornos, observabilidad y documentación de despliegue.</li>
+</ul>
+<p>Es importante tener en cuenta que el beneficio no está en tener más agentes. Está en <strong>impedir que el mismo contexto implemente, valide y se dé a sí mismo el visto bueno</strong>. El revisor se declara en modo de sólo lectura. El agente de seguridad tampoco debe modificar archivos. El agente de desarrollo puede implementar, pero no alterar una prueba QA para forzar el verde.</p>
+<p><strong>Esta separación reduce sesgos, pero no elimina la necesidad de supervisión humana</strong>. Los agentes pueden estar de acuerdo entre ellos y, aun así, estar equivocados sobre un requisito mal interpretado.</p>
+<h4>El workflow empieza con una skill</h4>
+<p>La plantilla incluye la skill <code>/new-spec</code>. Recibe una idea como argumento y su trabajo inicial es crear sólo el documento de requisitos de una nueva funcionalidad.</p>
+<p>El flujo propuesto es:</p>
+<ol>
+<li>Si la idea está vacía, preguntar qué se quiere construir, para quién, por qué y qué queda fuera de alcance, y esperar la respuesta.</li>
+<li>Revisar <code>docs/specs/</code>, asignar el siguiente número de tres cifras y elegir un nombre corto en inglés y en <em>kebab-case</em> (<code>docs/specs/NNN-name/</code>). Si ya existe una especificación que cubre la idea, avisar y detenerse.</li>
+<li>Comprobar que se está en <code>main</code> (si no, avisar y detenerse) y actualizar con <code>git fetch &#x26;&#x26; git pull --ff-only</code>; si falla, parar y explicar por qué. Después, preguntar si se crea la rama <code>spec/NNN-name</code>. Sólo se crea con un sí explícito: haber invocado la skill no cuenta como confirmación. Si la respuesta es no, se continúa en la rama actual.</li>
+<li>Delegar la redacción al agente <code>product-spec</code>, pasándole la idea literal, la ruta de destino y la plantilla <code>docs/templates/spec/requirements.md</code>. El documento nace en estado <code>Draft</code>.</li>
+<li>Escribir únicamente <code>requirements.md</code>: ni <code>design.md</code>, ni <code>tasks.md</code>, ni código.</li>
+<li>Resumir la ruta creada, la rama, los requisitos y las <em>Open questions</em>, sin hacer <code>commit</code> ni <code>push</code>, y detenerse hasta que un humano apruebe los requisitos.</li>
+</ol>
+<p>Los requisitos deben escribirse con notación EARS, por ejemplo:</p>
+<pre class="language-text"><code class="language-text code-highlight"><span class="code-line line-number" line="1">WHEN the user requests account deletion
+</span><span class="code-line line-number" line="2">THE SYSTEM SHALL move the account to Pending_Deletion
+</span><span class="code-line line-number" line="3">AND SHALL provide a 60-day grace period.
+</span></code></pre>
+<p>Usar notación EARS (<em>Easy Approach to Requirements Syntax</em>) es una decisión importante. Si el requisito dice “el usuario puede borrar su cuenta”, no queda claro cuándo se elimina, qué datos quedan, qué ocurre con las sesiones o cómo se cancela. EARS obliga a formular condiciones, comportamientos y excepciones observables.</p>
+<p>Cada requisito debe tener criterios de aceptación numerados y sin ambiguedades ya que son el puente entre producto, QA y revisión.</p>
+<h3>El hook recuerda la relación entre requisitos y pruebas</h3>
+<p>La configuración de <code>.claude/settings.json</code> registra un <code>PostToolUse</code> para las operaciones de escritura o edición. Cuando Claude modifica un <code>requirements.md</code> dentro de <code>docs/specs/</code>, ejecuta el script <code>.claude/hooks/check-requirements.sh</code>. El script usa <code>jq</code>, así que tiene que estar instalado en la máquina. El mismo <code>settings.json</code> activa además el plugin de Figma; si no lo vas a usar, quítalo.</p>
+<p>El hook busca el archivo modificado y añade contexto adicional a la sesión:</p>
+<ul>
+<li>comprueba que cada criterio de aceptación tiene al menos un test</li>
+<li>enumera los criterios sin prueba</li>
+<li>señala las pruebas obsoletas</li>
+<li>no modifica el código como resultado del aviso</li>
+</ul>
+<p>Es una comprobación ligera, no un sustituto de CI (<em>Continuous Integration</em>). El valor está en reforzar el recordatorio justo cuando el requisito cambia: una especificación sin pruebas no tiene una definición de terminado verificable.</p>
+<p>El script también deja claro un principio de ingeniería útil: <strong>los tests se derivan de los criterios de aceptación, no del código existente</strong>. Una prueba escrita después de mirar la implementación puede confirmar exactamente el comportamiento actual. Una prueba escrita desde el requisito debe comprobar lo que el sistema debería hacer.</p>
+<h3>El flujo completo de una funcionalidad</h3>
+<p>El repositorio propone el siguiente ciclo:</p>
+<pre class="language-text"><code class="language-text code-highlight"><span class="code-line line-number" line="1">idea
+</span><span class="code-line line-number" line="2">  ↓
+</span><span class="code-line line-number" line="3">requirements.md aprobado por un humano
+</span><span class="code-line line-number" line="4">  ↓
+</span><span class="code-line line-number" line="5">design.md y ADRs
+</span><span class="code-line line-number" line="6">  ↓
+</span><span class="code-line line-number" line="7">tasks.md
+</span><span class="code-line line-number" line="8">  ↓
+</span><span class="code-line line-number" line="9">tests derivados de criterios de aceptación
+</span><span class="code-line line-number" line="10">  ↓
+</span><span class="code-line line-number" line="11">implementación tarea por tarea
+</span><span class="code-line line-number" line="12">  ↓
+</span><span class="code-line line-number" line="13">build + tests
+</span><span class="code-line line-number" line="14">  ↓
+</span><span class="code-line line-number" line="15">revisión funcional + auditoría de seguridad
+</span><span class="code-line line-number" line="16">  ↓
+</span><span class="code-line line-number" line="17">CI y aprobación humana
+</span></code></pre>
+<p>La idea de este flujo es que en vez de descubrir ambigüedades durante el despliegue o la revisión de código, nos obliga a resolverlas antes de implementarlas.</p>
+<p>Un ejemplo completo sería:</p>
+<ol>
+<li>El humano utiliza <code>/new-spec</code> con una idea.</li>
+<li><code>product-spec</code> crea <code>requirements.md</code> y detiene el proceso.</li>
+<li>El humano aprueba los requisitos o añade preguntas abiertas.</li>
+<li><code>architect</code> genera <code>design.md</code>, identifica componentes e interfaces y registra decisiones relevantes como ADR.</li>
+<li><code>qa</code> escribe pruebas que referencian los criterios numéricos.</li>
+<li><code>developer</code> ejecuta una tarea de <code>tasks.md</code>, ejecuta la build y las pruebas y marca el progreso.</li>
+<li><code>reviewer</code> busca requisitos omitidos, código fuera de alcance y complejidades innecesarias.</li>
+<li><code>security</code> revisa riesgos y solicita cambios críticos antes del despliegue.</li>
+<li><code>devops</code> asegura que la pipeline, los secretos y los entornos siguen las reglas del proyecto.</li>
+</ol>
+<p>No hace falta que cada tarea ocupe un chat nuevo. Sí conviene que cada tarea tenga una entrada visible, una salida verificable y una referencia explícita a los criterios cubiertos.</p>
+<h3>Qué aporta frente a un proyecto sin plantilla</h3>
+<p>Sin esta estructura, Claude puede llegar a implementar una funcionalidad completa y aparentemente correcta sin que exista una respuesta clara a preguntas básicas:</p>
+<ul>
+<li>¿Qué requisitos estaban aprobados?</li>
+<li>¿Qué decisión técnica descartó alternativas?</li>
+<li>¿Qué prueba corresponde a cada criterio?</li>
+<li>¿Qué agente decidió que el resultado estaba terminado?</li>
+<li>¿Qué puede ejecutarse otra vez en una máquina limpia?</li>
+<li>¿Qué datos personales, secretos o permisos están implicados?</li>
+</ul>
+<p>La plantilla convierte estas preguntas en artefactos versionados. El historial deja de ser sólo una conversación: pasa a incluir especificaciones, decisiones, tareas y pruebas.</p>
+<p>Además, facilita el reparto de trabajo. Un humano puede aprobar una especificación, delegar un diseño, pedir una revisión o detener una implementación sin tener que pedir a Claude que “recuerde” cómo se trabajaba en el mismo repositorio.</p>
+<h3>Cómo empezar con ella</h3>
+<p>Una adopción mínima sería:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1"><span class="token function">mkdir</span> <span class="token parameter variable">-p</span> mi-proyecto/docs
+</span><span class="code-line line-number" line="2"><span class="token function">cp</span> <span class="token parameter variable">-R</span> .claude mi-proyecto/
+</span><span class="code-line line-number" line="3"><span class="token function">cp</span> <span class="token parameter variable">-R</span> docs/templates mi-proyecto/docs/
+</span><span class="code-line line-number" line="4"><span class="token builtin class-name">cd</span> mi-proyecto
+</span><span class="code-line line-number" line="5"><span class="token function">git</span> init <span class="token parameter variable">-b</span> main
+</span></code></pre>
+<p>Las plantillas de <code>docs/templates/</code> se pueden usar tal cual y ajustar más adelante. Un detalle: <code>/new-spec</code> hace <code>git fetch &#x26;&#x26; git pull</code>, así que el proyecto necesita un primer commit y un remoto configurado.</p>
+<p>La plantilla puede adaptarse a TypeScript, Python, Go o cualquier otro stack.</p>
+<h3>En resumen</h3>
+<p>Esta plantilla no hace a Claude Code más rápido escribiendo líneas. Lo hace más predecible trabajando en un repositorio.</p>
+<p>La idea es:</p>
+<ul>
+<li>separar producto, arquitectura, QA, desarrollo, revisión y seguridad;</li>
+<li>bloquear nuevas funcionalidades hasta que exista una especificación aprobada;</li>
+<li>derivar las pruebas de criterios verificables;</li>
+<li>mantener las decisiones importantes en ADR;</li>
+<li>dejar que el revisor sea diferente del implementador;</li>
+<li>exigir una cadena de CI de lint, tipos y tests (aquí hay otra cosa que unificar: el agente <code>devops</code> incluye la auditoría de dependencias en la CI, mientras las reglas la dejan para la spec de seguridad);</li>
+<li>convertir la ambigüedad en una pregunta abierta en vez de una suposición.</li>
+</ul>
+<p>La premisa de esta forma de trabajar es que un agente de IA no se vuelve más fiable porque tenga acceso a más herramientas. Se vuelve más fiable cuando recibe un objetivo pequeño, una especificación clara, límites conocidos y una prueba independiente que pueda demostrar el resultado.</p>
