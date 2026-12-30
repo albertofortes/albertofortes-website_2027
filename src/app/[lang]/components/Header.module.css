@@ -56,8 +56,6 @@
 @media (max-width: 834px) {
   .nav {
     align-items: center;
-    margin-left: auto;
-    gap: 0 1.2rem;
   }
 
   .menuButton {
