@@ -1,6 +1,6 @@
 # Tasks — 013 Menú hamburguesa en la cabecera
 
-- [ ] 1. Tests a partir de los criterios de aceptación (agente `qa`)
+- [x] 1. Tests a partir de los criterios de aceptación (agente `qa`)
   - `src/lib/header-menu.test.ts`: cada fila de la tabla de cierres, los casos en que no debe cerrar y la limpieza de listeners
   - `src/app/header.test.tsx`: marcado en `es` y `en`, `MenuButton` y contrato de estilos
   - Cada test cita su criterio como `spec 013, N.M`; fallan hasta que existan las tareas 2 a 5
