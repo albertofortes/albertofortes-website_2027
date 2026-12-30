@@ -61,7 +61,7 @@ describe('repository', () => {
     expect(listFiles('public').filter((file) => /avallain/i.test(file))).toEqual([])
   })
 
-  it('keeps the 41 slugs, also those with typos (spec 011, 8.3)', () => {
+  it('keeps the 43 slugs, also those with typos (spec 011, 8.3)', () => {
     expect(discoverPostFiles().map((file) => file.replace(/\.md$/, '')).sort()).toMatchSnapshot()
   })
 

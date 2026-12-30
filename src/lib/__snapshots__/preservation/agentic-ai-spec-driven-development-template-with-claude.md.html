@@ -1,0 +1,173 @@
+<h3>What Spec-Driven Development (SDD) is and why this template.</h3>
+<p>With AI we can write code, run tests and modify several files just by asking the chat. But a session that starts with <em>“implement this feature”</em> depends too much on the chat's temporary memory, on loosely defined instructions and on decisions made while the code is being generated.</p>
+<p>That problem isn't solved with a longer prompt. It's solved by separating the decisions and automating the flow:</p>
+<ol>
+<li>First you define what the system must do.</li>
+<li>Then you design how it fits into the project.</li>
+<li>Once the architecture is defined, you create the tasks and the tests. Only then do you implement.</li>
+</ol>
+<p>Finally, the result is reviewed against the specification, not against what the agent understood along the way. This way of working is called <strong>Spec-Driven Development</strong>.
+The world of AI Engineering changes very fast, and there are already critical voices against this model. Still, for me it remains a very orderly way of working today, and that's why I keep using it.</p>
+<p>The <a href="https://github.com/albertofortes/SDD-Agentic-Claude-boilerplate" rel="noopener noreferrer" target="_blank"><code>SDD-Agentic-Claude-boilerplate</code></a> template turns that way of working into a structure ready for Claude Code. It's simply a boilerplate to start your project on without having to copy by hand all those elements you always use: a base of rules, agents, document templates, a hook and a skill that you can copy at the start of any project.</p>
+<p>Following the flow proposed in this template, <strong>the approved specification rules, the code proves it and the agents work within explicit limits</strong>.</p>
+<h3>What the template contains</h3>
+<p>In its current state, the repository is organised around two folders, <code>.claude/</code> and <code>docs/templates/</code>, plus a <code>README.md</code>:</p>
+<pre class="language-text"><code class="language-text code-highlight"><span class="code-line line-number" line="1">.claude/
+</span><span class="code-line line-number" line="2">├── agents/
+</span><span class="code-line line-number" line="3">│   ├── architect.md
+</span><span class="code-line line-number" line="4">│   ├── developer.md
+</span><span class="code-line line-number" line="5">│   ├── devops.md
+</span><span class="code-line line-number" line="6">│   ├── product-spec.md
+</span><span class="code-line line-number" line="7">│   ├── qa.md
+</span><span class="code-line line-number" line="8">│   ├── reviewer.md
+</span><span class="code-line line-number" line="9">│   └── security.md
+</span><span class="code-line line-number" line="10">├── hooks/
+</span><span class="code-line line-number" line="11">│   └── check-requirements.sh
+</span><span class="code-line line-number" line="12">├── rules/
+</span><span class="code-line line-number" line="13">│   ├── design-system.md
+</span><span class="code-line line-number" line="14">│   ├── product.md
+</span><span class="code-line line-number" line="15">│   ├── security.md
+</span><span class="code-line line-number" line="16">│   ├── structure.md
+</span><span class="code-line line-number" line="17">│   └── tech.md
+</span><span class="code-line line-number" line="18">├── skills/
+</span><span class="code-line line-number" line="19">│   └── new-spec/
+</span><span class="code-line line-number" line="20">│       └── SKILL.md
+</span><span class="code-line line-number" line="21">└── settings.json
+</span><span class="code-line line-number" line="22">docs/
+</span><span class="code-line line-number" line="23">└── templates/
+</span><span class="code-line line-number" line="24">    ├── adr.md
+</span><span class="code-line line-number" line="25">    └── spec/
+</span><span class="code-line line-number" line="26">        ├── design.md
+</span><span class="code-line line-number" line="27">        ├── requirements.md
+</span><span class="code-line line-number" line="28">        └── tasks.md
+</span><span class="code-line line-number" line="29">AGENTS.md
+</span><span class="code-line line-number" line="30">CLAUDE.md
+</span><span class="code-line line-number" line="31">README.md
+</span><span class="code-line line-number" line="32">package.json
+</span></code></pre>
+<p>Each folder has a specific responsibility.</p>
+<h4>The rules are the permanent context</h4>
+<p>The files in <code>.claude/rules/</code> set the context that Claude Code must take into account in the project's tasks:</p>
+<ul>
+<li><code>product.md</code>: problem, users, scope, metrics and open product questions.</li>
+<li><code>tech.md</code>: tech stack, commands, conventions and technical constraints.</li>
+<li><code>structure.md</code>: directory names, files and code conventions.</li>
+<li><code>design-system.md</code>: visual design, tokens, typography and responsive rules.</li>
+<li><code>security.md</code>: authentication, authorisation, personal data, secrets and dependencies.</li>
+</ul>
+<p>The template leaves several fields marked as <code>[to be completed by the AI engineer]</code>. You must fill in these gaps and adapt them to your project. In <code>security.md</code>, for example, authentication, authorisation, input validation and untrusted data are still blank, since they depend on the project itself.</p>
+<blockquote>
+<p>It's worth understanding this: the template doesn't yet know your product, your framework, your database or your design system. It gives Claude Code a discipline and a way to organise knowledge, but the specific configuration is still human work.</p>
+</blockquote>
+<p>This configuration also has to be enforced. The text of a rule is worth nothing if it is ignored, contradicts the code or is left unmaintained. The rules must become the operational description of the project and be revised when its foundations change.</p>
+<h4>Specialised agents separate responsibilities</h4>
+<p>The <code>.claude/agents/</code> folder defines seven working agents with distinct deliverables:</p>
+<ul>
+<li><strong>product-spec</strong> turns an idea into requirements.</li>
+<li><strong>architect</strong> transforms approved requirements into design and architecture decisions.</li>
+<li><strong>qa</strong> writes the tests from the acceptance criteria.</li>
+<li><strong>developer</strong> runs one task at a time and implements only what that task demands.</li>
+<li><strong>reviewer</strong> checks the result against the specification with a clean context.</li>
+<li><strong>security</strong> audits authentication, authorisation, inputs, secrets, privacy and injection.</li>
+<li><strong>devops</strong> maintains CI/CD, environments, observability and deployment documentation.</li>
+</ul>
+<p>It's important to keep in mind that the benefit isn't in having more agents. It's in <strong>preventing the same context from implementing, validating and approving its own work</strong>. The reviewer is declared as read-only. The security agent must not modify files either. The developer agent can implement, but not alter a QA test to force it green.</p>
+<p><strong>This separation reduces bias, but it doesn't remove the need for human oversight</strong>. The agents can agree with each other and still be wrong about a misinterpreted requirement.</p>
+<h4>The workflow starts with a skill</h4>
+<p>The template includes the <code>/new-spec</code> skill. It takes an idea as an argument and its initial job is to create only the requirements document for a new feature.</p>
+<p>The proposed flow is:</p>
+<ol>
+<li>If the idea is empty, ask what is to be built, for whom, why and what is out of scope, and wait for the answer.</li>
+<li>Check <code>docs/specs/</code>, assign the next three-digit number and choose a short name in English and in <em>kebab-case</em> (<code>docs/specs/NNN-name/</code>). If a specification already covers the idea, warn and stop.</li>
+<li>Check that you are on <code>main</code> (if not, warn and stop) and update with <code>git fetch &#x26;&#x26; git pull --ff-only</code>; if it fails, stop and explain why. Then ask whether to create the <code>spec/NNN-name</code> branch. It is only created with an explicit yes: having invoked the skill doesn't count as confirmation. If the answer is no, carry on in the current branch.</li>
+<li>Delegate the writing to the <code>product-spec</code> agent, passing it the literal idea, the destination path and the <code>docs/templates/spec/requirements.md</code> template. The document starts in <code>Draft</code> status.</li>
+<li>Write only <code>requirements.md</code>: no <code>design.md</code>, no <code>tasks.md</code>, no code.</li>
+<li>Summarise the created path, the branch, the requirements and the <em>Open questions</em>, without doing a <code>commit</code> or a <code>push</code>, and stop until a human approves the requirements.</li>
+</ol>
+<p>The requirements must be written in EARS notation, for example:</p>
+<pre class="language-text"><code class="language-text code-highlight"><span class="code-line line-number" line="1">WHEN the user requests account deletion
+</span><span class="code-line line-number" line="2">THE SYSTEM SHALL move the account to Pending_Deletion
+</span><span class="code-line line-number" line="3">AND SHALL provide a 60-day grace period.
+</span></code></pre>
+<p>Using EARS notation (<em>Easy Approach to Requirements Syntax</em>) is an important decision. If the requirement says “the user can delete their account”, it isn't clear when it gets deleted, what data remains, what happens to the sessions or how to cancel. EARS forces you to state observable conditions, behaviours and exceptions.</p>
+<p>Each requirement must have numbered, unambiguous acceptance criteria, since they are the bridge between product, QA and review.</p>
+<h3>The hook recalls the link between requirements and tests</h3>
+<p>The configuration in <code>.claude/settings.json</code> registers a <code>PostToolUse</code> for write or edit operations. When Claude modifies a <code>requirements.md</code> inside <code>docs/specs/</code>, it runs the <code>.claude/hooks/check-requirements.sh</code> script. The script uses <code>jq</code>, so it has to be installed on the machine. The same <code>settings.json</code> also enables the Figma plugin; if you're not going to use it, remove it.</p>
+<p>The hook looks for the modified file and adds extra context to the session:</p>
+<ul>
+<li>checks that each acceptance criterion has at least one test</li>
+<li>lists the criteria without a test</li>
+<li>points out obsolete tests</li>
+<li>doesn't modify code as a result of the warning</li>
+</ul>
+<p>It's a lightweight check, not a replacement for CI (<em>Continuous Integration</em>). Its value lies in reinforcing the reminder right when the requirement changes: a specification without tests has no verifiable definition of done.</p>
+<p>The script also makes a useful engineering principle clear: <strong>tests are derived from the acceptance criteria, not from the existing code</strong>. A test written after looking at the implementation may confirm exactly the current behaviour. A test written from the requirement must check what the system should do.</p>
+<h3>The complete flow of a feature</h3>
+<p>The repository proposes the following cycle:</p>
+<pre class="language-text"><code class="language-text code-highlight"><span class="code-line line-number" line="1">idea
+</span><span class="code-line line-number" line="2">  ↓
+</span><span class="code-line line-number" line="3">requirements.md approved by a human
+</span><span class="code-line line-number" line="4">  ↓
+</span><span class="code-line line-number" line="5">design.md and ADRs
+</span><span class="code-line line-number" line="6">  ↓
+</span><span class="code-line line-number" line="7">tasks.md
+</span><span class="code-line line-number" line="8">  ↓
+</span><span class="code-line line-number" line="9">tests derived from acceptance criteria
+</span><span class="code-line line-number" line="10">  ↓
+</span><span class="code-line line-number" line="11">task-by-task implementation
+</span><span class="code-line line-number" line="12">  ↓
+</span><span class="code-line line-number" line="13">build + tests
+</span><span class="code-line line-number" line="14">  ↓
+</span><span class="code-line line-number" line="15">functional review + security audit
+</span><span class="code-line line-number" line="16">  ↓
+</span><span class="code-line line-number" line="17">CI and human approval
+</span></code></pre>
+<p>The idea behind this flow is that, instead of discovering ambiguities during deployment or code review, it forces us to resolve them before implementing them.</p>
+<p>A complete example would be:</p>
+<ol>
+<li>The human uses <code>/new-spec</code> with an idea.</li>
+<li><code>product-spec</code> creates <code>requirements.md</code> and stops the process.</li>
+<li>The human approves the requirements or adds open questions.</li>
+<li><code>architect</code> generates <code>design.md</code>, identifies components and interfaces and records relevant decisions as ADRs.</li>
+<li><code>qa</code> writes tests that reference the numbered criteria.</li>
+<li><code>developer</code> runs a task from <code>tasks.md</code>, runs the build and the tests and marks progress.</li>
+<li><code>reviewer</code> looks for missed requirements, out-of-scope code and unnecessary complexity.</li>
+<li><code>security</code> reviews risks and requests critical changes before deployment.</li>
+<li><code>devops</code> makes sure the pipeline, the secrets and the environments follow the project's rules.</li>
+</ol>
+<p>Each task doesn't need to take up a new chat. It is, however, advisable for each task to have a visible input, a verifiable output and an explicit reference to the criteria it covers.</p>
+<h3>What it adds compared with a project without a template</h3>
+<p>Without this structure, Claude may end up implementing a complete and apparently correct feature with no clear answer to basic questions:</p>
+<ul>
+<li>Which requirements were approved?</li>
+<li>Which technical decision ruled out alternatives?</li>
+<li>Which test corresponds to each criterion?</li>
+<li>Which agent decided the result was finished?</li>
+<li>What can be run again on a clean machine?</li>
+<li>Which personal data, secrets or permissions are involved?</li>
+</ul>
+<p>The template turns these questions into versioned artefacts. The history is no longer just a conversation: it now includes specifications, decisions, tasks and tests.</p>
+<p>It also makes it easier to share out the work. A human can approve a specification, delegate a design, ask for a review or stop an implementation without having to ask Claude to “remember” how work was done in the same repository.</p>
+<h3>How to get started with it</h3>
+<p>A minimal adoption would be:</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line line-number" line="1"><span class="token function">mkdir</span> <span class="token parameter variable">-p</span> my-project/docs
+</span><span class="code-line line-number" line="2"><span class="token function">cp</span> <span class="token parameter variable">-R</span> .claude my-project/
+</span><span class="code-line line-number" line="3"><span class="token function">cp</span> <span class="token parameter variable">-R</span> docs/templates my-project/docs/
+</span><span class="code-line line-number" line="4"><span class="token builtin class-name">cd</span> my-project
+</span><span class="code-line line-number" line="5"><span class="token function">git</span> init <span class="token parameter variable">-b</span> main
+</span></code></pre>
+<p>The templates in <code>docs/templates/</code> can be used as they are and adjusted later. One detail: <code>/new-spec</code> runs <code>git fetch &#x26;&#x26; git pull</code>, so the project needs a first commit and a configured remote.</p>
+<p>The template can be adapted to TypeScript, Python, Go or any other stack.</p>
+<h3>In short</h3>
+<p>This template doesn't make Claude Code faster at writing lines. It makes it more predictable when working in a repository.</p>
+<p>The idea is to:</p>
+<ul>
+<li>separate product, architecture, QA, development, review and security;</li>
+<li>block new features until there is an approved specification;</li>
+<li>derive tests from verifiable criteria;</li>
+<li>keep important decisions in ADRs;</li>
+<li>let the reviewer be different from the implementer;</li>
+<li>require a CI chain of lint, types and tests (there's another thing to unify here: the <code>devops</code> agent includes the dependency audit in CI, while the rules leave it for the security spec);</li>
+<li>turn ambiguity into an open question instead of an assumption.</li>
+</ul>
+<p>The premise of this way of working is that an AI agent doesn't become more reliable because it has access to more tools. It becomes more reliable when it gets a small goal, a clear specification, known limits and an independent test that can prove the result.</p>

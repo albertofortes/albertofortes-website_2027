@@ -27,7 +27,7 @@ vi.mock('next/navigation', async (original) => ({
   ...(await original<typeof import('next/navigation')>()),
   usePathname: () => route.path,
 }))
-// The content of the 41 posts, without any h1, is covered by render-post.test.ts
+// The content of the 43 posts, without any h1, is covered by render-post.test.ts
 vi.mock('@/lib/markdown', () => ({
   renderPost: async () => ({ html: '<h2 id="a">A</h2><h2 id="b">B</h2>', toc: [{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }] }),
 }))
@@ -135,7 +135,7 @@ describe('blog listing', () => {
     const list = html.slice(html.indexOf('role="group"'))
     expect(attributes(list, /<article.*?href="[^"]*\/blog\/([^"]+)"/g)).toEqual(posts.map((post) => post.slug))
     for (const [label, total] of [
-      [blogPage.all, 38], [topics['ai-engineering'], 3], [topics.lab, 9], [topics.systems, 5], [topics.web, 21],
+      [blogPage.all, 39], [topics['ai-engineering'], 4], [topics.lab, 9], [topics.systems, 5], [topics.web, 21],
     ]) {
       expect(html).toContain(`>${label} ${total}</button>`)
     }
@@ -185,7 +185,7 @@ describe('post page', () => {
 
   it('declares hreflang only for translated pairs, in both directions (spec 011, 9.8)', async () => {
     const translations = Object.entries(getTranslationMap())
-    expect(translations).toHaveLength(6)
+    expect(translations).toHaveLength(8)
     for (const [slug, translation] of translations) {
       const { alternates } = await postMetadata(withParams({ lang: 'es', slug }))
       const pair = await postMetadata(withParams({ lang: 'es', slug: translation }))

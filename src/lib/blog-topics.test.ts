@@ -56,15 +56,15 @@ describe('related posts (spec 011, 6.6)', () => {
 describe('real corpus (spec 011, 4.5)', () => {
   const posts = getAllPosts()
 
-  it('has 41 posts and three translated pairs', () => {
-    expect(posts).toHaveLength(41)
-    expect(Object.keys(getTranslationMap(posts))).toHaveLength(6)
+  it('has 43 posts and four translated pairs', () => {
+    expect(posts).toHaveLength(43)
+    expect(Object.keys(getTranslationMap(posts))).toHaveLength(8)
   })
 
-  it.each(['es', 'en'])('lists 38 posts in %s with the counts of the mockup', (lang) => {
+  it.each(['es', 'en'])('lists 39 posts in %s with their counts by topic', (lang) => {
     const listed = getPostsForLocale(lang, posts)
     const counts = TOPICS.map((topic) => listed.filter((p) => p.frontmatter.topic === topic).length)
-    expect(listed).toHaveLength(38)
-    expect(counts).toEqual([3, 9, 5, 21])
+    expect(listed).toHaveLength(39)
+    expect(counts).toEqual([4, 9, 5, 21])
   })
 })
