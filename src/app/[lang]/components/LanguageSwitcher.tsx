@@ -4,7 +4,10 @@ import { usePathname } from 'next/navigation'
 import { useLocale } from '../context/LocaleContext'
 import { alternatePath } from '@/lib/alternate-path'
 
-export default function LanguageSwitcher({ className }: { className?: string }) {
+export default function LanguageSwitcher({ className, placement }: {
+  className?: string
+  placement?: 'narrow' | 'wide'
+}) {
   const { locale, switchLocale, translations } = useLocale()
   const { href, reload } = alternatePath(usePathname(), locale, translations)
   const targetLocale = locale === 'es' ? 'en' : 'es'
@@ -23,6 +26,7 @@ export default function LanguageSwitcher({ className }: { className?: string }) 
       href={href}
       onClick={handleClick}
       className={className}
+      data-switcher={placement}
       aria-label={targetLocale === 'en' ? 'EN, switch to English' : 'ES, cambiar a español'}
       hrefLang={targetLocale}
       lang={targetLocale}

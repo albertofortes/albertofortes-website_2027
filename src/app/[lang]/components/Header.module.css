@@ -41,3 +41,73 @@
 .current {
   color: var(--color-text);
 }
+
+/* Above tablet portrait the menu is transparent: its links are items of `.nav` */
+.menu {
+  display: contents;
+}
+
+.menuButton,
+.narrowOnly {
+  display: none;
+}
+
+/* Same query as NARROW_QUERY in src/lib/header-menu.ts */
+@media (max-width: 834px) {
+  .nav {
+    align-items: center;
+    margin-left: auto;
+    gap: 0 1.2rem;
+  }
+
+  .menuButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  /* The click target stays the button when the icon changes */
+  .menuButton svg {
+    pointer-events: none;
+  }
+
+  .narrowOnly {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 4.4rem;
+    min-height: 4.4rem;
+  }
+
+  .wideOnly {
+    display: none;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 10;
+    flex-direction: column;
+    padding: 0.8rem var(--page-gutter);
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-background);
+  }
+
+  .menu[data-open='true'] {
+    display: flex;
+  }
+
+  .menu > * {
+    min-height: 4.4rem;
+  }
+}

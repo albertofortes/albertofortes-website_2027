@@ -5,18 +5,18 @@
   - `src/app/header.test.tsx`: marcado en `es` y `en`, `MenuButton` y contrato de estilos
   - Cada test cita su criterio como `spec 013, N.M`; fallan hasta que existan las tareas 2 a 5
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6_
-- [ ] 2. `src/lib/header-menu.ts`: `NARROW_QUERY` y `connectMenuDismissal`
+- [x] 2. `src/lib/header-menu.ts`: `NARROW_QUERY` y `connectMenuDismissal`
   - _Requirements: 1.4, 1.5, 2.4, 2.5, 2.6, 2.8, 3.2, 3.5_
-- [ ] 3. `MenuButton.tsx` y textos del botón
+- [x] 3. `MenuButton.tsx` y textos del botón
   - `header.menuOpen` y `header.menuClose` en `src/dictionaries/{es,en}.json`
   - Iconos de hamburguesa y de cierre con `aria-hidden`
   - _Requirements: 2.1, 2.2, 2.3, 4.1, 4.2, 4.3_
-- [ ] 4. Cabecera: estado, estructura y conexión de los cierres
+- [x] 4. Cabecera: estado, estructura y conexión de los cierres
   - Estado `open`, `#site-menu`, refs y `useEffect` en `Header.tsx`
   - Prop `placement` en `LanguageSwitcher.tsx` y los dos cambios de idioma dentro del `nav`
   - `<noscript><style>` para JavaScript desactivado
   - _Requirements: 1.1, 1.3, 1.4, 1.8, 3.1, 3.2, 3.3, 3.4, 3.5, 4.4, 4.5_
-- [ ] 5. Estilos de las dos vistas en `Header.module.css`
+- [x] 5. Estilos de las dos vistas en `Header.module.css`
   - Media query a 834 px, panel superpuesto, iconos y áreas táctiles de 44 px
   - _Requirements: 1.1, 1.2, 1.3, 1.6, 1.7, 2.3, 2.7, 2.8, 4.6_
 - [ ] 6. Comprobaciones automáticas
