@@ -1,6 +1,6 @@
 # Requirements — 013 Menú hamburguesa en la cabecera
 
-**Status:** Draft · **Depends on:** 001, 003, 010, 011
+**Status:** Approved · **Depends on:** 001, 003, 010, 011
 
 ## Introduction
 
