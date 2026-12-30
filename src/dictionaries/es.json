@@ -23,7 +23,9 @@
     "navExperience": "Experiencia",
     "navBlog": "Blog",
     "navContact": "Contacto",
-    "ariaNavLabel": "Navegación principal"
+    "ariaNavLabel": "Navegación principal",
+    "menuOpen": "Abrir menú de navegación",
+    "menuClose": "Cerrar menú de navegación"
   },
   "footer": {
     "heading": "Hablemos",
