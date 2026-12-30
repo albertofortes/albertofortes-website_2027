@@ -1,7 +1,9 @@
 ---
 title: "Agent-based development template for Kiro"
 summary: "Open source starting point for specification-driven projects, with eight agents that each have a narrow role."
-order: 1
+order: 2
+image: /images/blog/ai.png
+imageAlt: "AI-generated image of a software developer using artificial intelligence tools at a computer"
 featured: true
 kind: "Open source"
 heading: ["Agent template", "for Kiro"]

@@ -59,7 +59,10 @@ docs/
         ├── design.md
         ├── requirements.md
         └── tasks.md
+AGENTS.md
+CLAUDE.md
 README.md
+package.json
 ```
 
 Each folder has a specific responsibility.

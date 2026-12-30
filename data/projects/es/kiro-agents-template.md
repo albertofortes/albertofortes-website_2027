@@ -1,8 +1,10 @@
 ---
 title: "Plantilla de desarrollo con agentes para Kiro"
 summary: "Código abierto para arrancar proyectos guiados por especificaciones, con ocho agentes de rol acotado."
-order: 1
+order: 2
 featured: true
+image: /images/blog/ai.png
+imageAlt: "Imagen generada por IA en la que se ve un programador delante de un ordenador usando herramientas de inteligencia artificial"
 kind: "Código abierto"
 heading: ["Plantilla de agentes", "para Kiro"]
 lead: "Un punto de partida para que un equipo de agentes de IA construya software sin improvisar: primero la especificación, después los tests y al final el código."
