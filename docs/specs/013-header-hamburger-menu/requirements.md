@@ -102,6 +102,7 @@ Respondidas por la persona autora de la spec el 2026-12-30:
 6. El Menu se cierra al cambiar de idioma.
 7. Sin JavaScript, los enlaces siguen accesibles.
 8. La forma de probar la interacción se decide en `design.md`. Si la lógica no se puede probar aislada, se admite una dependencia de desarrollo con su ADR en `docs/decisions/`. Los criterios puramente visuales se verifican además a mano, documentándolo.
+9. El criterio 1.8 cubre solo JavaScript desactivado en el navegador, no el código que no llega a cargar.
 
 ## Open questions
 
